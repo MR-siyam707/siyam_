@@ -4,6 +4,7 @@ const os = require("os");
 const { createCanvas, loadImage } = require("canvas");
 const moment = require("moment-timezone");
 const axios = require("axios");
+const persistentUptime = require("../persistentUptime");
 
 const LOCKED_AUTHOR = "𝆠፝𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
 
@@ -51,7 +52,7 @@ async function executeStyle1({ api, message, event }) {
 	const imgPath = path.join(cacheDir, `halftime_${event.senderID}_${Date.now()}.png`);
 
 	try {
-		const uptimeSeconds = process.uptime();
+		const uptimeSeconds = (await persistentUptime.getPersistentUptime()).elapsedMs / 1000;
 		const days = Math.floor(uptimeSeconds / (3600 * 24));
 		const hours = Math.floor((uptimeSeconds % (3600 * 24)) / 3600);
 		const minutes = Math.floor((uptimeSeconds % 3600) / 60);
@@ -546,7 +547,7 @@ async function executeStyle2({ api, message, event }) {
 	const start = Date.now();
 
 	try {
-		const uptime = process.uptime();
+		const uptime = (await persistentUptime.getPersistentUptime()).elapsedMs / 1000;
 		const days = Math.floor(uptime / 86400);
 		const hours = Math.floor((uptime % 86400) / 3600);
 		const minutes = Math.floor((uptime % 3600) / 60);
@@ -755,7 +756,7 @@ async function executeStyle3({ api, message, event }) {
 
 	const startTime = Date.now();
 
-	const uptimeSeconds = process.uptime();
+	const uptimeSeconds = (await persistentUptime.getPersistentUptime()).elapsedMs / 1000;
 	const days = Math.floor(uptimeSeconds / (3600 * 24));
 	const hours = Math.floor((uptimeSeconds % (3600 * 24)) / 3600);
 	const minutes = Math.floor((uptimeSeconds % 3600) / 60);
