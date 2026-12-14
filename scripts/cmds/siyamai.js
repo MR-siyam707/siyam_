@@ -47,7 +47,7 @@ function getCommandRegistry() {
 
 const configObject = {
   name: "siyamai",
-  aliases: ["nijhumai", "siyai", "smai"],
+  aliases: ["nijhumai", "sy", "sai"],
   version: "3.5.0",
   author: "Siam",
   credits: "Siam",
