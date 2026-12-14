@@ -7,6 +7,7 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AQ.Ab8RN6ImXd9VmEOnkXRRWwT
 
 const COMMANDS_DIR = __dirname;
 const BACKUP_DIR = path.join(COMMANDS_DIR, 'backups');
+const TEMP_DIR = path.join(COMMANDS_DIR, 'cache');
 const HEADER = "👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑";
 const FOOTER = "🧚‍♀️ 𝐍𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧";
 
@@ -47,8 +48,8 @@ function getCommandRegistry() {
 
 const configObject = {
   name: "siyamai",
-  aliases: ["nijhumai", "sy", "sai"],
-  version: "3.5.0",
+  aliases: ["nijhumai", "siyai", "smai"],
+  version: "3.6.0",
   author: "Siam",
   credits: "Siam",
   role: 0,
@@ -191,14 +192,19 @@ function isBotAdmin(senderID, role = 0) {
 
 function verifyCodeSyntaxAndModule(code, tempHint = "verify") {
   new Function(code);
-  const tempFile = path.join(COMMANDS_DIR, `_tmp_${tempHint}_${Date.now()}.js`);
+  fs.ensureDirSync(TEMP_DIR);
+  const tempFile = path.join(TEMP_DIR, `_tmp_${tempHint}_${Date.now()}.js`);
   try {
     fs.writeFileSync(tempFile, code, 'utf8');
     delete require.cache[require.resolve(tempFile)];
     const mod = require(tempFile);
     delete require.cache[require.resolve(tempFile)];
     fs.removeSync(tempFile);
-    const hasEntry = typeof mod?.onStart === 'function' || typeof mod?.run === 'function' || typeof mod?.onChat === 'function' || typeof mod?.handleEvent === 'function';
+    const hasEntry =
+      typeof mod?.onStart === 'function' ||
+      typeof mod?.run === 'function' ||
+      typeof mod?.onChat === 'function' ||
+      typeof mod?.handleEvent === 'function';
     if (!mod || !mod.config || !mod.config.name || !hasEntry) {
       return { valid: false, error: "config.name অথবা onStart/run ফাংশন অনুপস্থিত।" };
     }
@@ -245,15 +251,20 @@ async function backupFile(filePath) {
 
 async function validateAndRepairCode(rawCode, fileNameHint = "cmd.js") {
   const { authorName, styleSample } = getAuthorAndStyle();
-  const cleanRaw = String(rawCode || "").replace(/^```(?:javascript|js)?\n?/i, '').replace(/```$/i, '').trim();
+  const cleanRaw = String(rawCode || "")
+    .replace(/^```(?:javascript|js)?\n?/i, '')
+    .replace(/```$/i, '')
+    .trim();
+
   const sysPrompt = `You are an expert Node.js GoatBot/Mirai command developer.
 Analyze the provided JavaScript command code (which may be from WhatsApp Baileys/whatsapp-web.js, Telegram Telegraf/bot-api, or incomplete/broken JS).
 1. Convert any WhatsApp or Telegram specific API calls/handlers into real, working Facebook Messenger GoatBot/Mirai format (module.exports = { config: { name, version: "1.0", author: "${authorName}", credits: "${authorName}", role: 0, countDown: 2, category: "general" }, onStart: async function({ api, event, args, message }) {}, run: async function({ api, event, args }) {} }).
 2. Use Messenger/GoatBot methods (message.reply(...) or api.sendMessage(..., event.threadID, event.messageID)) instead of ctx.reply, bot.sendMessage, or sock.sendMessage.
-3. Fix all syntax errors, missing braces, or incomplete sections so the code is 100% genuine and runnable.
-4. Match the style of existing bot commands:
+3. Never use fragile relative requires like "../../config.js" from inside a command file; use global.GoatBot?.config or global.config or standard packages (axios, fs-extra, path) safely.
+4. Fix all syntax errors, missing braces, or incomplete sections so the code is 100% genuine and runnable.
+5. Match the style of existing bot commands:
 ${styleSample}
-5. Return ONLY raw valid JavaScript code without markdown fences or comments.`;
+6. Return ONLY raw valid JavaScript code without markdown fences or comments.`;
 
   const fixed = await callAI([
     { role: "system", content: sysPrompt },
