@@ -45,7 +45,7 @@ function collectAllCommands() {
 module.exports = {
   config: {
     name: "authorlist",
-    aliases: ["authors", "cmdauthors", "authorstats"],
+    aliases: ["authors", "cmdlist", "authorstats"],
     version: "1.0",
     author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 3,
