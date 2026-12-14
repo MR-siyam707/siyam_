@@ -19,6 +19,36 @@ const videoList = [
 const USER_COOLDOWN = 3 * 60 * 1000;
 const lastReplyUser = {};
 
+function getMainConfigAdminUIDs() {
+  const uids = new Set();
+
+  if (Array.isArray(global.GoatBot?.config?.adminBot)) {
+    for (const id of global.GoatBot.config.adminBot) {
+      if (id) uids.add(String(id).trim());
+    }
+  }
+
+  const possiblePaths = [
+    path.join(process.cwd(), "config.json"),
+    path.resolve(__dirname, "../../config.json")
+  ];
+
+  for (const cfgPath of possiblePaths) {
+    try {
+      if (fs.existsSync(cfgPath)) {
+        const cfgData = fs.readJsonSync(cfgPath);
+        if (Array.isArray(cfgData?.adminBot)) {
+          for (const id of cfgData.adminBot) {
+            if (id) uids.add(String(id).trim());
+          }
+        }
+        break;
+      }
+    } catch (e) {}
+  }
+
+  return Array.from(uids);
+}
 
 async function downloadVideos() {
   for (const vid of videoList) {
@@ -70,6 +100,8 @@ module.exports = {
 
   onChat: async function ({ api, event, message }) {
     try {
+      const configAdminUIDs = getMainConfigAdminUIDs();
+
       const admins = [
         {
           uid: "61568411310748",
@@ -87,22 +119,28 @@ module.exports = {
             "রিদয় ভাই",
             "বট ওনার কে"
           ]
-        }
+        },
+        ...configAdminUIDs
+          .filter((id) => id !== "61568411310748")
+          .map((id) => ({
+            uid: id,
+            triggers: []
+          }))
       ];
 
       const senderID = String(event.senderID);
       if (admins.some(a => a.uid === senderID)) return;
 
       const text = (event.body || "").toLowerCase().trim();
-      if (!text) return;
+      if (!text && (!event.mentions || Object.keys(event.mentions).length === 0)) return;
 
       const mentionedIDs = event.mentions ? Object.keys(event.mentions) : [];
 
       const triggeredAdmin = admins.find(admin => {
         const isMentioned = mentionedIDs.includes(admin.uid);
-        const isExactTrigger = admin.triggers.some(
-          trigger => text === trigger.toLowerCase().trim()
-        );
+        const isExactTrigger = text
+          ? admin.triggers.some(trigger => text === trigger.toLowerCase().trim())
+          : false;
         return isMentioned || isExactTrigger;
       });
 
@@ -118,19 +156,19 @@ module.exports = {
       const captions = [
         "Mantion_দিস না _সিয়াম বস এর মন মন ভালো নেই আস্কে-!💔🥀",
         "- আমার বস সিয়াম এর সাথে কেউ সেক্স করে না থুক্কু টেক্স করে নাহ🫂💔",
-        "👉আমার বস ♻️ 𝑺𝒊𝒚𝒂𝒎 এখন বিজি আছে । তার ইনবক্সে এ মেসেজ দিয়ে রাখো https://www.facebook.com/profile.php?id=61594826054131🔰 ♪√বস ফ্রি হলে আসবে🧡😁😜🐒",
-        "বস সিয়াম কে এত মেনশন না দিয়ে باکس আসো হট করে দিবো🤷‍ঝাং 😘🥒",
+        "ওরে মেনশন দিস না বউ নিয়া চিপায় গেছে 😩🐸",
+        "বস সিয়াম কে এত মেনশন না দিয়ে ইনবক্সে আসো হট করে দিবো🤷‍ঝাং 😘🥒",
         "বস সিয়াম কে Mantion_দিলে চুম্মাইয়া ঠুটের কালার change কইরা,লামু 💋😾😾🔨",
-        "সিয়াম বস এখন বিজি জা বলার আমাকে বলতে পারেন_!!😼🥰",
+        "বুকাচুদা তুই মেনশন দিবি না আমার বস রে 🥹",
         "সিয়াম বস কে এতো মেনশন নাহ দিয়া বস কে একটা জি এফ দে 😒 😏",
-        "Mantion_না দিয়ে বস সিয়াম এর সাথে সিরিয়াস প্রেম করতে চাইলে ইনবক্স https://www.facebook.com/profile.php?id=61594826054131",
-        "বস সিয়াম কে মেনশন দিসনা পারলে একটা জি এফ দে",
+        "Mantion_না দিয়ে বস সিয়াম এর সাথে সিরিয়াস প্রেম করতে চাইলে ইনবক্স 01789138157",
+        "বস এক আবাল তুমারে ডাকতেছে 😂😏",
         "বাল পাকনা Mantion_দিস না বস সিয়াম প্রচুর বিজি আছে 🥵🥀🤐",
-        "চুমু খাওয়ার বয়স টা আমার বস সিয়াম চকলেট🍫খেয়ে উড়িয়ে দিল 🤗"
+        "চুমু খাওয়ার বয়স টা আমার বস সিয়াম নুরজাহান কে 🥵খেয়ে উড়িয়ে দিল 🤗"
       ];
 
       const rawCaption = captions[Math.floor(Math.random() * captions.length)];
-      const styledCaption = `\n❖═══•༻🌺༺•═══❖\n『 ${rawCaption} 』\n❖═══•༻🌺༺•═══❖\n`;
+      const styledCaption = `\n❖═══•༻⚝༺•═══❖\n『 ${rawCaption} 』\n❖═══•༻⚝༺•═══❖\n`;
 
       // ৫টি ভিডিওর মধ্য থেকে র্যান্ডম সিলেকশন
       const selectedVideo = videoList[Math.floor(Math.random() * videoList.length)];
