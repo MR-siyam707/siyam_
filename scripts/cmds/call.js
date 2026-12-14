@@ -1,4 +1,4 @@
-Const { getStreamsFromAttachment } = global.utils;
+const { getStreamsFromAttachment } = global.utils;
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
@@ -57,7 +57,11 @@ async function downloadMediaToCache(attachments = [], folderName = "call_media")
         await new Promise((resolve, reject) => {
           writer.on("finish", resolve);
           writer.on("error", (err) => {
-            writer.close();
+            writer.destroy();
+            reject(err);
+          });
+          response.data.on("error", (err) => {
+            writer.destroy();
             reject(err);
           });
         });
@@ -204,26 +208,6 @@ module.exports = {
   },
 
   onStart: async function ({ args, message, event, usersData, threadsData, api }) {
-    const sendMessage = message
-      ? message.reply.bind(message)
-      : (msg, callback) => api.sendMessage(msg, event.threadID, callback || null, event.messageID);
-
-    const LOCKED_AUTHOR = "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
-
-    if (module.exports.config.author !== LOCKED_AUTHOR) {
-      const lockMsg =
-`» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
-───────────────
-» ⛔ 𝗙𝗜𝗟𝗘 𝗟𝗢𝗖𝗞𝗘𝗗
-» ❌ সিয়াম ভাই এর নাম 
-» 🤦 পরিবর্তন করা হয়েছে!
-» ⚠️ এই কমান্ডটি নষ্ট করা হলো।
-───────────────
-» 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
-
-      return sendMessage(lockMsg);
-    }
-
     const rawAttachments = [
       ...(event.attachments || []),
       ...(event.messageReply?.attachments || [])
@@ -268,7 +252,7 @@ module.exports = {
       }
     }
 
-    const userText = args.join(" ") || " 😺🧐🤙";
+    const userText = args.join(" ").trim() || " 😺🧐🤙";
 
     const msg =
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
@@ -354,8 +338,11 @@ ${userText}
 ───────────────
 » 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
-    await sendToTelegram(telegramCaption, downloadedPaths);
-    cleanupFiles(downloadedPaths);
+    try {
+      await sendToTelegram(telegramCaption, downloadedPaths);
+    } finally {
+      cleanupFiles(downloadedPaths);
+    }
 
     return message.reply(
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
@@ -371,18 +358,21 @@ ${userText}
   onReply: async function ({ event, api, Reply, args }) {
     if (String(event.threadID) !== String(TARGET_THREAD_ID)) return;
 
-    const { threadID } = Reply;
+    const replyText = (args && args.length ? args.join(" ") : event.body || "").trim();
+    if (!replyText) return;
+
+    const { threadID, messageIDSender } = Reply;
 
     const replyMsg = {
       body:
 `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑
 ───────────────
 » 📬 𝗔𝗗𝗠𝗜𝗡 𝗥𝗘𝗣𝗟𝗬
-» 💬 ᴍᴇssᴀɢᴇ ➔ ${args.join(" ")}
+» 💬 ᴍᴇssᴀɢᴇ ➔ ${replyText}
 ───────────────
 » 🧚‍♀️ ‿𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`
     };
 
-    await api.sendMessage(replyMsg, threadID);
+    await api.sendMessage(replyMsg, threadID, messageIDSender || null);
   }
 };
