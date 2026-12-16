@@ -1,19 +1,29 @@
 const moment = require("moment-timezone");
 
-const TARGET_THREAD_ID = "2700103353769877";
-const TELEGRAM_BOT_TOKEN = "8871276803:AAHWDAIqtnt1f5v54h-fdIGWgg4lypjZTks";
-const TELEGRAM_CHAT_ID = "-1004420267244";
+const {
+    MESSENGER_GROUP_ID: TARGET_THREAD_ID,
+    TELEGRAM_BOT_TOKEN,
+    TELEGRAM_CHAT_ID
+} = require("./botLoggerConfig");
 
 function getAxios() {
-    if (global.nodemodule && global.nodemodule["axios"]) return global.nodemodule["axios"];
-    try { return require("axios"); } catch (e) { return null; }
+    if (global.nodemodule && global.nodemodule["axios"]) {
+        return global.nodemodule["axios"];
+    }
+    try {
+        return require("axios");
+    } catch (e) {
+        return null;
+    }
 }
 
 async function sendToTelegram(text) {
     const axios = getAxios();
     if (!axios) return;
+
     try {
         const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
         await axios.post(url, {
             chat_id: TELEGRAM_CHAT_ID,
             text: text
@@ -30,6 +40,7 @@ module.exports = {
         author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
         category: "events"
     },
+
     onStart: async ({ event, api, threadsData, usersData }) => {
         const botID = api.getCurrentUserID();
         const date = moment().tz("Asia/Dhaka").format("DD/MM/YYYY");
@@ -46,7 +57,7 @@ module.exports = {
                 const threadName = threadInfo.threadName || "Unknown Group";
                 const adderName = await usersData.getName(authorID) || "Unknown User";
 
-                const logMessage = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» 🚨 𝗕𝗢𝗧 𝗔𝗗𝗗𝗘𝗗 𝗟𝗢𝗚\n» 📌 𝗚𝗿𝐨𝐮𝗽: ${threadName}\n» 🆔 𝗚𝗿𝐨𝐮𝗽 𝗜𝗗: ${threadID}\n» 👤 𝗔𝗱𝗱𝗲𝗱 𝗕𝘆: ${adderName}\n» 🆔 𝗔𝗱𝗱𝗲𝗿 𝗜𝗗: ${authorID}\n» 📅 𝗗𝗮𝘁𝗲: ${date}\n» ⏰ 𝗧𝗶𝗺𝗲: ${time}\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+                const logMessage = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» 🚨 𝗕𝗢𝗧 𝗔𝗗𝗗𝗘𝗗 𝗟𝗢𝗚\n» 📌 𝗚𝗿𝐨𝐮𝐩: ${threadName}\n» 🆔 𝗚𝗿𝐨𝐮𝗽 𝗜𝗗: ${threadID}\n» 👤 𝗔𝗱𝗱𝗲𝗱 𝗕𝘆: ${adderName}\n» 🆔 𝗔𝗱𝗱𝗲𝗿 𝗜𝗗: ${authorID}\n» 📅 𝗗𝗮𝘁𝗲: ${date}\n» ⏰ 𝗧𝗶𝗺𝗲: ${time}\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
                 try {
                     await api.sendMessage(logMessage, TARGET_THREAD_ID);
@@ -59,14 +70,17 @@ module.exports = {
 
         if (event.logMessageType === "log:unsubscribe") {
             const leftParticipantId = event.logMessageData.leftParticipantFbId;
+
             if (leftParticipantId === botID) {
                 const threadID = event.threadID;
                 const authorID = event.author;
                 const threadInfo = await threadsData.get(threadID) || {};
                 const threadName = threadInfo.threadName || "Unknown Group";
-                const kickerName = authorID ? await usersData.getName(authorID) || "Unknown User" : "System / Self";
+                const kickerName = authorID
+                    ? await usersData.getName(authorID) || "Unknown User"
+                    : "System / Self";
 
-                const logMessage = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ⚠️ 𝗕𝗢𝗧 𝗞𝗜𝗖𝗞𝗘𝗗 / 𝗟𝗘𝗙𝗧\n» 📌 𝗚𝗿𝐨𝐮𝗽: ${threadName}\n» 🆔 𝗚𝗿𝐨𝐮𝗽 𝗜𝗗: ${threadID}\n» 👤 𝗥𝗲𝗺𝗼𝘃𝗲𝗱/𝗟𝗲𝗳𝘁: ${kickerName}\n» 📅 𝗗𝗮𝘁𝗲: ${date}\n» ⏰ 𝗧𝗶𝗺𝗲: ${time}\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+                const logMessage = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ⚠️ 𝗕𝗢𝗧 𝗞𝗜𝗖𝗞𝗘𝗗 / 𝗟𝗘𝗙𝗧\n» 📌 𝗚𝗿𝐨𝐮𝐩: ${threadName}\n» 🆔 𝗚𝗿𝐨𝐮𝐩 𝗜𝗗: ${threadID}\n» 👤 𝗥𝗲𝗺𝗼𝘃𝗲𝗱/𝗟𝗲𝗳𝘁: ${kickerName}\n» 📅 𝗗𝗮𝘁𝗲: ${date}\n» ⏰ 𝗧𝗶𝗺𝗲: ${time}\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
                 try {
                     await api.sendMessage(logMessage, TARGET_THREAD_ID);
@@ -92,7 +106,7 @@ module.exports = {
                 const threadName = threadInfo.threadName || "Unknown Group";
                 const changerName = await usersData.getName(authorID) || "Unknown User";
 
-                const logMessage = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ✏️ 𝗕𝗢𝗧 𝗡𝗜𝗖𝗞𝗡𝗔𝗠𝗘 𝗖𝗛𝗔𝗡𝗚𝗘𝗗\n» 📌 𝗚𝗿𝐨𝐮𝗽: ${threadName}\n» 🆔 𝗚𝗿𝐨𝐮𝗽 𝗜𝗗: ${threadID}\n» 👤 𝗖𝗵𝗮𝗻𝗴𝗲𝗱 𝗕𝘆: ${changerName}\n» 🏷️ 𝗡𝗲𝘄 𝗡𝗶𝗰𝗸𝗻𝗮𝗺𝗲:\n» 🫶 ${newNickname}\n» 📅 𝗗𝗮𝘁𝗲: ${date}\n» ⏰ 𝗧𝗶𝗺𝗲: ${time}\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
+                const logMessage = `» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n» ✏️ 𝗕𝗢𝗧 𝗡𝗜𝗖𝗞𝗡𝗔𝗠𝗘 𝗖𝗛𝗔𝗡𝗚𝗘𝗗\n» 📌 𝗚𝗿𝐨𝐮𝐩: ${threadName}\n» 🆔 𝗚𝗿𝐨𝐮𝐩 𝗜𝗗: ${threadID}\n» 👤 𝗖𝗵𝗮𝗻𝗴𝗲𝗱 𝗕𝘆: ${changerName}\n» 🏷️ 𝗡𝗲𝘄 𝗡𝗶𝗰𝗸𝗻𝗮𝗺𝗲:\n» 🫶 ${newNickname}\n» 📅 𝗗𝗮𝘁𝗲: ${date}\n» ⏰ 𝗧𝗶𝗺𝗲: ${time}\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
                 try {
                     await api.sendMessage(logMessage, TARGET_THREAD_ID);
