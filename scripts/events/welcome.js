@@ -7,12 +7,14 @@ const { createCanvas, loadImage } = require("canvas");
 if (!global.temp.welcomeEvent)
     global.temp.welcomeEvent = {};
 
-const FONT = '"Segoe UI", "Helvetica Neue", Arial, sans-serif';
+const FONT = '"Noto Sans", "Noto Sans Arabic", "Noto Sans Bengali", "Segoe UI", "Helvetica Neue", Arial, sans-serif';
 const CREDIT_NAME = "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍";
 
-const THEMES = {
-    welcome: { a: "#00f0ff", b: "#ff2bd6", c: "#7b61ff" },
-    bot: { a: "#a855ff", b: "#00ffa3", c: "#ff3d81" }
+const THEME = {
+    a: "#00f0ff",
+    b: "#ff4fd8",
+    c: "#8b7bff",
+    d: "#38f9a8"
 };
 
 function rgba(hex, alpha) {
@@ -29,11 +31,23 @@ function ordinal(n) {
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
+function sanitizeDisplayName(name) {
+    if (!name) return "Member";
+    // Remove invisible/broken variation selectors & replacement chars while keeping normal text
+    let cleaned = String(name)
+        .replace(/[\uFFFD\u200B-\u200F\uFE00-\uFE0F]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    // Normalize mathematical bold/italic/script Latin chars if needed
+    cleaned = cleaned.normalize("NFKC").trim();
+    return cleaned || "Member";
+}
+
 function setFont(ctx, size, weight = "bold") {
     ctx.font = `${weight} ${size}px ${FONT}`;
 }
 
-function fitText(ctx, text, maxWidth, size, weight = "bold", minSize = 16) {
+function fitText(ctx, text, maxWidth, size, weight = "bold", minSize = 20) {
     let s = size;
     setFont(ctx, s, weight);
     while (ctx.measureText(text).width > maxWidth && s > minSize) {
@@ -58,46 +72,12 @@ function roundRectPath(ctx, x, y, w, h, r) {
     ctx.closePath();
 }
 
-function hexPath(ctx, x, y, r) {
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-        const ang = (Math.PI / 3) * i - Math.PI / 6;
-        const px = x + r * Math.cos(ang);
-        const py = y + r * Math.sin(ang);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-}
-
-function shapePath(ctx, shape, x, y, r) {
-    if (shape === "hex") return hexPath(ctx, x, y, r);
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-}
-
-function glowStroke(ctx, color, width, blur) {
-    ctx.save();
-    ctx.shadowColor = color;
-    ctx.shadowBlur = blur;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.stroke();
-    ctx.stroke();
-    ctx.restore();
-}
-
-function neonText(ctx, text, x, y, color, blur = 25, core = "#ffffff") {
-    ctx.save();
-    ctx.shadowColor = color;
-    ctx.shadowBlur = blur;
-    ctx.fillStyle = color;
-    ctx.fillText(text, x, y);
-    ctx.fillText(text, x, y);
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = core;
-    ctx.fillText(text, x, y);
-    ctx.restore();
+function drawCoverImage(ctx, img, w, h) {
+    if (!img) return;
+    const scale = Math.max(w / img.width, h / img.height);
+    const iw = img.width * scale;
+    const ih = img.height * scale;
+    ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
 }
 
 async function fetchImage(url) {
@@ -114,33 +94,23 @@ async function fetchImage(url) {
     }
 }
 
-function drawCoverImage(ctx, img, w, h) {
-    if (!img) return;
-    const scale = Math.max(w / img.width, h / img.height);
-    const iw = img.width * scale;
-    const ih = img.height * scale;
-    ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-}
-
-function drawControlCenterBackground(ctx, w, h, t, bgImg, variant = 0) {
+function drawControlCenterBackground(ctx, w, h, bgImg, variant = 0) {
     ctx.save();
     if (bgImg) {
-        // Classic iPhone Control Center style: soft zoomed photo + frosted translucent veil
-        const scale = Math.max(w / bgImg.width, h / bgImg.height) * 1.12;
+        const scale = Math.max(w / bgImg.width, h / bgImg.height) * 1.1;
         const iw = bgImg.width * scale;
         const ih = bgImg.height * scale;
-        ctx.filter = "blur(18px) saturate(1.35) brightness(0.72)";
+        ctx.filter = "blur(16px) saturate(1.3) brightness(0.75)";
         ctx.drawImage(bgImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
         ctx.filter = "none";
 
-        // Subtle sharp center-edge depth so the profile pic remains recognizable
-        ctx.globalAlpha = 0.22;
+        ctx.globalAlpha = 0.24;
         drawCoverImage(ctx, bgImg, w, h);
         ctx.globalAlpha = 1;
     } else {
         const g = ctx.createLinearGradient(0, 0, w, h);
         g.addColorStop(0, "#0b1020");
-        g.addColorStop(0.5, "#161933");
+        g.addColorStop(0.5, "#191c38");
         g.addColorStop(1, "#090c18");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
@@ -148,176 +118,118 @@ function drawControlCenterBackground(ctx, w, h, t, bgImg, variant = 0) {
 
     const tint = ctx.createLinearGradient(0, 0, w, h);
     if (variant === 0) {
-        tint.addColorStop(0, "rgba(18, 22, 36, 0.42)");
-        tint.addColorStop(1, "rgba(10, 12, 22, 0.56)");
+        tint.addColorStop(0, "rgba(14, 18, 30, 0.40)");
+        tint.addColorStop(1, "rgba(8, 10, 20, 0.56)");
     } else if (variant === 1) {
-        tint.addColorStop(0, rgba(t.a, 0.16));
-        tint.addColorStop(0.5, "rgba(14, 16, 28, 0.44)");
-        tint.addColorStop(1, rgba(t.b, 0.18));
+        tint.addColorStop(0, rgba(THEME.a, 0.14));
+        tint.addColorStop(0.5, "rgba(12, 16, 28, 0.44)");
+        tint.addColorStop(1, rgba(THEME.b, 0.16));
     } else {
-        tint.addColorStop(0, "rgba(12, 14, 24, 0.36)");
-        tint.addColorStop(1, "rgba(22, 18, 34, 0.54)");
+        tint.addColorStop(0, "rgba(10, 12, 24, 0.36)");
+        tint.addColorStop(1, "rgba(24, 16, 36, 0.54)");
     }
     ctx.fillStyle = tint;
     ctx.fillRect(0, 0, w, h);
-
-    // Classic iOS Control Center ambient orbs
-    const orb = (x, y, r, color, alpha) => {
-        const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
-        rg.addColorStop(0, rgba(color, alpha));
-        rg.addColorStop(1, rgba(color, 0));
-        ctx.fillStyle = rg;
-        ctx.fillRect(0, 0, w, h);
-    };
-    orb(w * 0.15, h * 0.15, 520, t.a, 0.20);
-    orb(w * 0.85, h * 0.85, 580, t.b, 0.20);
     ctx.restore();
 }
 
-function drawGlassPanel(ctx, x, y, w, h, r, t, opacity = 0.22) {
+function drawGlassPanel(ctx, x, y, w, h, r, accent = THEME.a, opacity = 0.22) {
     ctx.save();
     roundRectPath(ctx, x, y, w, h, r);
-    ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.35})`;
-    ctx.fill();
-
     const g = ctx.createLinearGradient(x, y, x + w, y + h);
     g.addColorStop(0, `rgba(255, 255, 255, ${opacity})`);
-    g.addColorStop(1, `rgba(18, 22, 36, ${Math.min(0.62, opacity + 0.28)})`);
+    g.addColorStop(1, `rgba(14, 18, 32, ${Math.min(0.65, opacity + 0.30)})`);
     ctx.fillStyle = g;
     ctx.fill();
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.26)";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.shadowColor = rgba(t.a, 0.35);
-    ctx.shadowBlur = 14;
-    ctx.strokeStyle = rgba(t.a, 0.35);
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.restore();
-}
-
-function drawFrame(ctx, w, h, t) {
-    roundRectPath(ctx, 28, 28, w - 56, h - 56, 36);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-}
-
-function drawDivider(ctx, x1, x2, y, t) {
-    const g = ctx.createLinearGradient(x1, 0, x2, 0);
-    g.addColorStop(0, "rgba(255,255,255,0)");
-    g.addColorStop(0.25, rgba(t.a, 0.7));
-    g.addColorStop(0.75, rgba(t.b, 0.7));
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.save();
-    ctx.strokeStyle = g;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x1, y);
-    ctx.lineTo(x2, y);
-    ctx.stroke();
-    ctx.restore();
-}
-
-function drawAvatar(ctx, img, x, y, r, shape, colorA, colorB) {
-    ctx.save();
-    shapePath(ctx, shape, x, y, r + 14);
-    ctx.fillStyle = "rgba(255,255,255,0.14)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.strokeStyle = rgba(accent, 0.55);
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.restore();
-
-    ctx.save();
-    shapePath(ctx, shape, x, y, r);
-    ctx.clip();
-    if (img) {
-        const s = Math.max((2 * r) / img.width, (2 * r) / img.height);
-        const iw = img.width * s;
-        const ih = img.height * s;
-        ctx.drawImage(img, x - iw / 2, y - ih / 2, iw, ih);
-    } else {
-        const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
-        rg.addColorStop(0, rgba(colorA, 0.6));
-        rg.addColorStop(1, "#0a0a18");
-        ctx.fillStyle = rg;
-        ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-    ctx.restore();
-
-    shapePath(ctx, shape, x, y, r);
-    ctx.strokeStyle = "rgba(255,255,255,0.85)";
-    ctx.lineWidth = 3;
-    ctx.stroke();
 }
 
-function drawMiniAvatar(ctx, img, x, y, r, color) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.clip();
-    if (img) {
-        const s = Math.max((2 * r) / img.width, (2 * r) / img.height);
-        const iw = img.width * s;
-        const ih = img.height * s;
-        ctx.drawImage(img, x - iw / 2, y - ih / 2, iw, ih);
-    } else {
-        ctx.fillStyle = rgba(color, 0.4);
-        ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-    ctx.restore();
-
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(255,255,255,0.85)";
+function drawFrame(ctx, w, h) {
+    roundRectPath(ctx, 26, 26, w - 52, h - 52, 36);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
     ctx.lineWidth = 2.5;
     ctx.stroke();
 }
 
-function drawInfoBox(ctx, x, y, w, h, label, value, color, avatar, t) {
-    drawGlassPanel(ctx, x, y, w, h, 24, t || THEMES.welcome, 0.24);
+function drawCircleAvatar(ctx, img, x, y, r, ringColor) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r + 12, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.fill();
+    ctx.strokeStyle = rgba(ringColor, 0.85);
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
 
     ctx.save();
-    roundRectPath(ctx, x + 16, y + 20, 6, h - 40, 3);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.clip();
+    if (img) {
+        const s = Math.max((2 * r) / img.width, (2 * r) / img.height);
+        const iw = img.width * s;
+        const ih = img.height * s;
+        ctx.drawImage(img, x - iw / 2, y - ih / 2, iw, ih);
+    } else {
+        ctx.fillStyle = rgba(ringColor, 0.35);
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+}
+
+function drawColoredText(ctx, text, x, y, color, size, maxW, align = "left", weight = "bold") {
+    ctx.save();
+    ctx.textAlign = align;
+    ctx.textBaseline = "middle";
+    const fitted = fitText(ctx, text, maxW, size, weight, Math.max(22, Math.floor(size * 0.55)));
+    ctx.shadowColor = "rgba(0,0,0,0.65)";
+    ctx.shadowBlur = 10;
     ctx.fillStyle = color;
+    ctx.fillText(fitted, x, y);
+    ctx.restore();
+}
+
+function drawInfoBox(ctx, x, y, w, h, label, value, accent, valueColor, avatarImg) {
+    drawGlassPanel(ctx, x, y, w, h, 26, accent, 0.24);
+
+    // Left accent bar
+    ctx.save();
+    roundRectPath(ctx, x + 18, y + 22, 8, h - 44, 4);
+    ctx.fillStyle = accent;
     ctx.fill();
     ctx.restore();
 
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    setFont(ctx, 17, "normal");
-    ctx.fillStyle = "rgba(255,255,255,0.72)";
-    ctx.fillText(label, x + 38, y + 34);
+    const avatarSize = avatarImg ? Math.min(96, h - 34) : 0;
+    const avatarR = avatarSize / 2;
+    const textMaxW = w - 64 - (avatarImg ? avatarSize + 24 : 0);
 
-    let maxW = w - 38 - 24;
-    if (avatar) maxW -= 80;
-    const text = fitText(ctx, value, maxW, h >= 100 ? 33 : 29, "bold");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText(text, x + 38, y + h - 20);
+    drawColoredText(ctx, label, x + 44, y + h * 0.30, accent, 24, textMaxW, "left", "bold");
+    drawColoredText(ctx, value, x + 44, y + h * 0.68, valueColor, 44, textMaxW, "left", "bold");
 
-    if (avatar) drawMiniAvatar(ctx, avatar.img, x + w - 58, y + h / 2, 30, color);
+    if (avatarImg) {
+        drawCircleAvatar(ctx, avatarImg, x + w - avatarR - 24, y + h / 2, avatarR, accent);
+    }
 }
 
-function drawBanner(ctx, cx, cy, text, color, maxW, t) {
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    const fitted = fitText(ctx, text, maxW - 90, 30, "bold");
-    const tw = ctx.measureText(fitted).width;
-    const w = tw + 90;
-    const h = 58;
-    drawGlassPanel(ctx, cx - w / 2, cy - h / 2, w, h, h / 2, t || THEMES.welcome, 0.26);
-    neonText(ctx, fitted, cx, cy + 1, color, 10);
-}
-
-function drawCreditFooter(ctx, x, y, size = 20) {
+function drawCreditFooter(ctx, x, y) {
     ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = `300 ${size}px "Helvetica Neue", Arial, sans-serif`;
-    ctx.fillStyle = "rgba(255,255,255,0.72)";
+    setFont(ctx, 30, "bold");
+    ctx.shadowColor = "rgba(0,0,0,0.75)";
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = THEME.a;
     ctx.fillText(`Created By ${CREDIT_NAME}`, x, y);
     ctx.restore();
 }
@@ -325,121 +237,58 @@ function drawCreditFooter(ctx, x, y, size = 20) {
 async function createWelcomeCard(d) {
     const W = 1600;
     const H = 900;
-    const t = THEMES.welcome;
     const variant = typeof d.variant === "number" ? d.variant % 3 : Math.floor(Math.random() * 3);
     const canvas = createCanvas(W, H);
     const ctx = canvas.getContext("2d");
 
-    // User profile picture as classic iPhone Control Center glass background
-    drawControlCenterBackground(ctx, W, H, t, d.userImg, variant);
-    drawFrame(ctx, W, H, t);
+    const safeUserName = sanitizeDisplayName(d.userName);
+    const safeAdderName = sanitizeDisplayName(d.adderName);
 
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    drawControlCenterBackground(ctx, W, H, d.userImg, variant);
+    drawFrame(ctx, W, H);
 
     if (variant === 0) {
-        // Design 0: Classic iPhone Control Center Module Grid
-        drawGlassPanel(ctx, 110, 74, W - 220, 140, 34, t, 0.20);
-        setFont(ctx, 84, "bold");
-        neonText(ctx, "WELCOME", W / 2, 144, t.a, 18);
+        // Primary design (Classic iPhone CC Grid - no group name inside card)
+        drawGlassPanel(ctx, 100, 64, W - 200, 138, 34, THEME.a, 0.22);
+        drawColoredText(ctx, "WELCOME", W / 2, 133, THEME.a, 86, W - 260, "center", "bold");
 
-        drawGlassPanel(ctx, 110, 248, 390, 505, 36, t, 0.24);
-        drawAvatar(ctx, d.userImg, 305, 435, 138, "circle", t.b, t.a);
-        const uName = fitText(ctx, d.userName, 340, 42, "bold");
-        neonText(ctx, uName, 305, 628, "#ffffff", 8);
-        drawBanner(ctx, 305, 698, `${ordinal(d.memberCount)} MEMBER`, t.a, 340, t);
+        drawGlassPanel(ctx, 100, 232, 415, 535, 36, THEME.b, 0.24);
+        drawCircleAvatar(ctx, d.userImg, 307, 405, 132, THEME.b);
+        drawColoredText(ctx, safeUserName, 307, 595, "#ffffff", 44, 365, "center", "bold");
+        drawColoredText(ctx, `${ordinal(d.memberCount)} MEMBER`, 307, 685, THEME.d, 34, 365, "center", "bold");
 
-        drawInfoBox(ctx, 535, 248, 955, 152, "TOTAL MEMBERS", String(d.memberCount), t.a, null, t);
-        drawInfoBox(ctx, 535, 424, 955, 152, "ADDED BY", d.adderName, t.b, { img: d.adderImg }, t);
-        drawInfoBox(ctx, 535, 600, 955, 153, "JOINED ON", `${d.dateStr}  |  ${d.timeStr}`, t.c, null, t);
+        drawInfoBox(ctx, 545, 232, 955, 162, "TOTAL MEMBERS", String(d.memberCount), THEME.a, THEME.a, null);
+        drawInfoBox(ctx, 545, 418, 955, 166, "ADDED BY", safeAdderName, THEME.b, "#ffd6f5", d.adderImg);
+        drawInfoBox(ctx, 545, 608, 955, 159, "JOINED ON", `${d.dateStr}  |  ${d.timeStr}`, THEME.c, THEME.d, null);
     } else if (variant === 1) {
-        // Design 1: Split Glass Sheet (Right Hero Avatar, Left CC Toggles)
-        drawGlassPanel(ctx, 110, 74, 930, 685, 38, t, 0.20);
-        setFont(ctx, 76, "bold");
-        neonText(ctx, "WELCOME", 575, 155, t.a, 16);
-        drawDivider(ctx, 170, 980, 215, t);
+        // Glass Design 2: Split layout with large adder & member avatars
+        drawGlassPanel(ctx, 100, 64, 945, 700, 36, THEME.a, 0.20);
+        drawColoredText(ctx, "WELCOME", 572, 135, THEME.a, 78, 860, "center", "bold");
 
-        drawInfoBox(ctx, 165, 255, 820, 138, "TOTAL MEMBERS", String(d.memberCount), t.a, null, t);
-        drawInfoBox(ctx, 165, 418, 820, 138, "ADDED BY", d.adderName, t.b, { img: d.adderImg }, t);
-        drawInfoBox(ctx, 165, 581, 820, 138, "JOINED ON", `${d.dateStr}  |  ${d.timeStr}`, t.c, null, t);
+        drawInfoBox(ctx, 140, 210, 865, 160, "TOTAL MEMBERS", String(d.memberCount), THEME.a, THEME.a, null);
+        drawInfoBox(ctx, 140, 395, 865, 175, "ADDED BY", safeAdderName, THEME.b, "#ffd6f5", d.adderImg);
+        drawInfoBox(ctx, 140, 595, 865, 145, "JOINED ON", `${d.dateStr}  |  ${d.timeStr}`, THEME.c, THEME.d, null);
 
-        drawGlassPanel(ctx, 1075, 74, 415, 685, 38, t, 0.24);
-        drawAvatar(ctx, d.userImg, 1282, 315, 145, "circle", t.b, t.a);
-        const uName = fitText(ctx, d.userName, 365, 44, "bold");
-        neonText(ctx, uName, 1282, 535, "#ffffff", 8);
-        drawBanner(ctx, 1282, 645, `${ordinal(d.memberCount)} MEMBER`, t.b, 365, t);
+        drawGlassPanel(ctx, 1075, 64, 425, 700, 36, THEME.b, 0.24);
+        drawCircleAvatar(ctx, d.userImg, 1287, 295, 148, THEME.b);
+        drawColoredText(ctx, safeUserName, 1287, 520, "#ffffff", 46, 375, "center", "bold");
+        drawColoredText(ctx, `${ordinal(d.memberCount)} MEMBER`, 1287, 635, THEME.d, 36, 375, "center", "bold");
     } else {
-        // Design 2: Centered Frosted Dock & Floating Pills
-        drawGlassPanel(ctx, 210, 72, W - 420, 445, 42, t, 0.22);
-        drawAvatar(ctx, d.userImg, W / 2, 225, 118, "circle", t.a, t.b);
-        setFont(ctx, 64, "bold");
-        neonText(ctx, "WELCOME", W / 2, 385, t.a, 14);
-        const uName = fitText(ctx, d.userName, 920, 42, "bold");
-        neonText(ctx, uName, W / 2, 455, "#ffffff", 8);
+        // Glass Design 3: Centered Hero + Colored Pills
+        drawGlassPanel(ctx, 180, 62, W - 360, 445, 38, THEME.a, 0.22);
+        drawCircleAvatar(ctx, d.userImg, W / 2, 205, 118, THEME.a);
+        drawColoredText(ctx, "WELCOME", W / 2, 365, THEME.a, 74, 1000, "center", "bold");
+        drawColoredText(ctx, safeUserName, W / 2, 445, "#ffffff", 46, 1060, "center", "bold");
 
-        drawInfoBox(ctx, 210, 548, 370, 124, "MEMBER RANK", ordinal(d.memberCount), t.a, null, t);
-        drawInfoBox(ctx, 608, 548, 384, 124, "ADDED BY", d.adderName, t.b, { img: d.adderImg }, t);
-        drawInfoBox(ctx, 1020, 548, 370, 124, "JOINED ON", `${d.dateStr} | ${d.timeStr}`, t.c, null, t);
-        drawBanner(ctx, W / 2, 722, `TOTAL MEMBERS: ${d.memberCount}`, t.b, 700, t);
+        drawInfoBox(ctx, 180, 535, 385, 155, "MEMBER RANK", ordinal(d.memberCount), THEME.d, THEME.d, null);
+        drawInfoBox(ctx, 595, 535, 455, 155, "ADDED BY", safeAdderName, THEME.b, "#ffd6f5", d.adderImg);
+        drawInfoBox(ctx, 1080, 535, 340, 155, "TOTAL", String(d.memberCount), THEME.a, THEME.a, null);
+
+        drawGlassPanel(ctx, 180, 712, W - 360, 74, 24, THEME.c, 0.22);
+        drawColoredText(ctx, `JOINED ON: ${d.dateStr}  |  ${d.timeStr}`, W / 2, 749, "#ffffff", 32, W - 420, "center", "bold");
     }
 
-    drawCreditFooter(ctx, W / 2, 826, 20);
-    return canvas.toBuffer("image/png");
-}
-
-async function createBotCard(d) {
-    const W = 1600;
-    const H = 900;
-    const t = THEMES.bot;
-    const variant = typeof d.variant === "number" ? d.variant % 3 : Math.floor(Math.random() * 3);
-    const canvas = createCanvas(W, H);
-    const ctx = canvas.getContext("2d");
-
-    drawControlCenterBackground(ctx, W, H, t, d.botImg, variant);
-    drawFrame(ctx, W, H, t);
-
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    drawGlassPanel(ctx, 100, 68, W - 200, 148, 34, t, 0.22);
-    setFont(ctx, 72, "bold");
-    neonText(ctx, "THANKS FOR INVITING ME", W / 2, 125, t.a, 16);
-    const sub = fitText(ctx, `I AM ${d.botName.toUpperCase()}`, 900, 34, "bold");
-    neonText(ctx, sub, W / 2, 182, t.b, 12);
-
-    drawGlassPanel(ctx, 100, 245, 420, 395, 34, t, 0.22);
-    drawAvatar(ctx, d.groupImg, 310, 405, 110, "hex", t.a, t.b);
-    neonText(ctx, fitText(ctx, d.groupName, 370, 32), 310, 568, "#ffffff", 8);
-    setFont(ctx, 18, "normal");
-    ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.fillText("GROUP", 310, 608);
-
-    drawGlassPanel(ctx, 550, 230, 500, 425, 36, t, 0.26);
-    drawAvatar(ctx, d.botImg, 800, 395, 136, "circle", t.b, t.a);
-    neonText(ctx, fitText(ctx, d.botName, 440, 42), 800, 580, "#ffffff", 8);
-    setFont(ctx, 18, "normal");
-    ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.fillText("BOT", 800, 622);
-
-    drawGlassPanel(ctx, 1080, 245, 420, 395, 34, t, 0.22);
-    drawAvatar(ctx, d.adderImg, 1290, 405, 110, "hex", t.a, t.b);
-    neonText(ctx, fitText(ctx, d.adderName, 370, 32), 1290, 568, "#ffffff", 8);
-    setFont(ctx, 18, "normal");
-    ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.fillText("ADDED BY", 1290, 608);
-
-    const bw = 322;
-    const gap = 30;
-    const bx = 110;
-    const by = 672;
-    drawInfoBox(ctx, bx, by, bw, 90, "TOTAL MEMBERS", String(d.memberCount), t.a, null, t);
-    drawInfoBox(ctx, bx + (bw + gap), by, bw, 90, "ADMINS", String(d.adminCount), t.b, null, t);
-    drawInfoBox(ctx, bx + (bw + gap) * 2, by, bw, 90, "PREFIX", `[ ${d.prefix} ]`, t.c, null, t);
-    drawInfoBox(ctx, bx + (bw + gap) * 3, by, bw, 90, "ADDED ON", d.dateStr, t.a, null, t);
-
-    drawBanner(ctx, W / 2, 798, `TYPE  [ ${d.prefix}help ]  TO SEE MY MENU`, t.b, 1000, t);
-    drawCreditFooter(ctx, W / 2, 845, 19);
-
+    drawCreditFooter(ctx, W / 2, 842);
     return canvas.toBuffer("image/png");
 }
 
@@ -458,9 +307,7 @@ async function getGroupInfo(api, threadID, threadData) {
 
     return {
         name: (info && (info.threadName || info.name)) || (threadData && threadData.threadName) || "this group",
-        memberCount: (info && info.participantIDs && info.participantIDs.length) || fallbackCount(),
-        adminCount: (info && info.adminIDs && info.adminIDs.length) || (threadData && threadData.adminIDs && threadData.adminIDs.length) || 0,
-        image: (info && info.imageSrc) || (threadData && threadData.imageSrc) || `https://graph.facebook.com/${threadID}/picture?width=720&height=720`
+        memberCount: (info && info.participantIDs && info.participantIDs.length) || fallbackCount()
     };
 }
 
@@ -481,75 +328,28 @@ async function sendCard(message, buffer, body, mentions) {
 module.exports = {
     config: {
         name: "welcome",
-        version: "6.0",
+        version: "7.0",
         author: CREDIT_NAME,
         category: "events"
     },
 
     langs: {
         en: {
-            session1: "morning",
-            session2: "noon",
-            session3: "afternoon",
-            session4: "evening",
-            welcomeMessage: "╔═════════════════╗\n       📥 ɪɴᴠɪᴛᴀᴛɪᴏɴ ᴀᴄᴄᴇᴘᴛᴇᴅ\n╚═════════════════╝\n━━━━━━━━━━━━━━━━━━\n✨ ᴘʀᴇꜰɪx: [ %1 ]\n📖 ᴛʏᴘᴇ [ %1ʜᴇʟᴘ ] ᴛᴏ ꜱᴇᴇ ᴍʏ ᴍᴇɴᴜ\n\n『 ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴀᴅᴅɪɴɢ ᴍᴇ! 』",
-            multiple1: "ɴᴇᴡ ꜱᴏᴜʟ",
-            multiple2: "ɴᴇᴡ ꜱᴏᴜʟꜱ",
-            defaultWelcomeMessage: "『 ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ ᴛʜᴇ ɴɪɢʜᴛᴍᴀʀᴇ 』\n━━━━━━━━━━━━━━━━━━\n👋 ʜᴇʟʟᴏ, {userNameTag}!\n🏘️ ᴡᴇʟᴄᴏᴍᴇ ᴛᴏ: {boxName}\n🕒 ʜᴀᴠᴇ ᴀ ɢᴏᴏᴅ {session}\n\n[ 📝 ɴᴏᴛᴇ: ᴘʟᴇᴀꜱᴇ ʀᴇᴀᴅ ᴛʜᴇ ɢʀᴏᴜᴘ ʀᴜʟᴇꜱ ᴄᴀʀᴇꜰᴜʟʟʏ ]"
+            defaultWelcomeMessage:
+                "» 👑 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍 👑\n───────────────\n『 𓆩🥀𓆪 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𓆩🥀𓆪 』\n» ✅ 𝐌𝐄𝐌𝐁𝐄𝐑 : \n» 🥀𓆪 {new_member}\n» 💮 𝐀𝐃𝐃𝐄𝐃 𝐁𝐘 \n» 🥀𓆪 : {added_by}\n\n» 📅 𝐃𝐀𝐓𝐄 : {date}\n» 🕒 𝐓𝐈𝐌𝐄 : {time}\n» 🏘️ 𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎\n» ♛ {group_name} ♛\n───────────────\n» 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧"
         }
     },
 
     onStart: async ({ threadsData, message, event, api, getLang, usersData }) => {
         if (event.logMessageType !== "log:subscribe") return;
 
-        const hours = getTime("HH");
         const { threadID } = event;
-        const { nickNameBot } = global.GoatBot.config;
-        const prefix = global.utils.getPrefix(threadID);
-        const dataAddedParticipants = event.logMessageData.addedParticipants;
+        const dataAddedParticipants = event.logMessageData.addedParticipants || [];
         const botID = api.getCurrentUserID();
 
-        if (dataAddedParticipants.some((item) => item.userFbId == botID)) {
-            if (nickNameBot)
-                api.changeNickname(nickNameBot, threadID, botID);
-
-            try {
-                const threadData = await threadsData.get(threadID);
-                const group = await getGroupInfo(api, threadID, threadData);
-                const adderID = event.author;
-
-                const [botAvatar, adderAvatar, adderNameRaw, botNameRaw] = await Promise.all([
-                    usersData.getAvatarUrl(botID),
-                    usersData.getAvatarUrl(adderID),
-                    usersData.getName(adderID),
-                    usersData.getName(botID)
-                ]);
-                const [botImg, groupImg, adderImg] = await Promise.all([
-                    fetchImage(botAvatar),
-                    fetchImage(group.image),
-                    fetchImage(adderAvatar)
-                ]);
-
-                const buffer = await createBotCard({
-                    botImg,
-                    groupImg,
-                    adderImg,
-                    botName: nickNameBot || botNameRaw || "BOT",
-                    groupName: group.name,
-                    adderName: adderNameRaw || "Unknown",
-                    memberCount: group.memberCount,
-                    adminCount: group.adminCount,
-                    prefix,
-                    dateStr: getTime("DD/MM/YYYY"),
-                    variant: Math.floor(Math.random() * 3)
-                });
-
-                return await sendCard(message, buffer);
-            } catch (error) {
-                console.error("[WELCOME] Bot card error:", error);
-                return message.send(getLang("welcomeMessage", prefix));
-            }
-        }
+        // Only member welcome system (skip bot self-join)
+        const memberParticipants = dataAddedParticipants.filter((item) => item.userFbId != botID);
+        if (memberParticipants.length === 0) return;
 
         if (!global.temp.welcomeEvent[threadID])
             global.temp.welcomeEvent[threadID] = {
@@ -557,71 +357,74 @@ module.exports = {
                 dataAddedParticipants: []
             };
 
-        global.temp.welcomeEvent[threadID].dataAddedParticipants.push(...dataAddedParticipants);
+        global.temp.welcomeEvent[threadID].dataAddedParticipants.push(...memberParticipants);
         clearTimeout(global.temp.welcomeEvent[threadID].joinTimeout);
 
         global.temp.welcomeEvent[threadID].joinTimeout = setTimeout(async function () {
             const threadData = await threadsData.get(threadID);
-            if (threadData.settings.sendWelcomeMessage == false)
+            if (threadData.settings.sendWelcomeMessage == false) {
+                delete global.temp.welcomeEvent[threadID];
                 return;
+            }
 
             const addedParticipants = global.temp.welcomeEvent[threadID].dataAddedParticipants;
             const dataBanned = threadData.data.banned_ban || [];
-            const userName = [], mentions = [];
-            let multiple = addedParticipants.length > 1;
+            const userNames = [];
+            const mentions = [];
 
             for (const user of addedParticipants) {
                 if (dataBanned.some((item) => item.id == user.userFbId))
                     continue;
-                userName.push(user.fullName);
-                mentions.push({ tag: user.fullName, id: user.userFbId });
+                const cleanName = sanitizeDisplayName(user.fullName);
+                userNames.push(cleanName);
+                mentions.push({ tag: cleanName, id: user.userFbId });
             }
 
-            if (userName.length == 0) {
+            if (userNames.length === 0) {
                 delete global.temp.welcomeEvent[threadID];
                 return;
             }
 
             const group = await getGroupInfo(api, threadID, threadData);
-            const threadName = group.name;
+            const threadName = sanitizeDisplayName(group.name);
+            const adderID = event.author;
 
-            let { welcomeMessage = getLang("defaultWelcomeMessage") } = threadData.data;
+            const [userAvatar, adderAvatar, adderNameRaw] = await Promise.all([
+                usersData.getAvatarUrl(addedParticipants[0].userFbId),
+                usersData.getAvatarUrl(adderID),
+                usersData.getName(adderID)
+            ]);
 
+            const adderName = sanitizeDisplayName(adderNameRaw || "Unknown");
+            const dateStr = getTime("DD/MM/YYYY");
+            const timeStr = getTime("hh:mm A");
+
+            let welcomeMessage = (threadData.data && threadData.data.welcomeMessage) || getLang("defaultWelcomeMessage");
             welcomeMessage = welcomeMessage
-                .replace(/\{userNameTag\}|\{userName\}/g, userName.join(", "))
-                .replace(/\{boxName\}|\{threadName\}/g, threadName)
-                .replace(/\{multiple\}/g, multiple ? getLang("multiple2") : getLang("multiple1"))
-                .replace(/\{session\}/g, hours <= 10 ? getLang("session1") : hours <= 12 ? getLang("session2") : hours <= 18 ? getLang("session3") : getLang("session4"));
+                .replace(/\{new_member\}|\{userNameTag\}|\{userName\}/g, userNames.join(", "))
+                .replace(/\{added_by\}/g, adderName)
+                .replace(/\{date\}/g, dateStr)
+                .replace(/\{time\}/g, timeStr)
+                .replace(/\{group_name\}|\{boxName\}|\{threadName\}/g, threadName);
 
             try {
-                const firstUser = addedParticipants[0];
-                const adderID = event.author;
-
-                const [userAvatar, adderAvatar, adderNameRaw] = await Promise.all([
-                    usersData.getAvatarUrl(firstUser.userFbId),
-                    usersData.getAvatarUrl(adderID),
-                    usersData.getName(adderID)
-                ]);
-                const [userImg, adderImg, groupImg] = await Promise.all([
+                const [userImg, adderImg] = await Promise.all([
                     fetchImage(userAvatar),
-                    fetchImage(adderAvatar),
-                    fetchImage(group.image)
+                    fetchImage(adderAvatar)
                 ]);
 
-                const displayName = userName.length > 1
-                    ? `${userName[0]} +${userName.length - 1}`
-                    : userName[0];
+                const displayName = userNames.length > 1
+                    ? `${userNames[0]} +${userNames.length - 1}`
+                    : userNames[0];
 
                 const buffer = await createWelcomeCard({
-                    groupImg,
                     userImg,
                     adderImg,
                     userName: displayName,
+                    adderName,
                     memberCount: group.memberCount,
-                    groupName: threadName,
-                    adderName: adderNameRaw || "Unknown",
-                    dateStr: getTime("DD/MM/YYYY"),
-                    timeStr: getTime("hh:mm A"),
+                    dateStr,
+                    timeStr,
                     variant: Math.floor(Math.random() * 3)
                 });
 
@@ -630,7 +433,7 @@ module.exports = {
                 console.error("[WELCOME] Card creation error:", error);
                 await message.send({
                     body: welcomeMessage,
-                    mentions: mentions
+                    mentions
                 });
             }
 
@@ -640,4 +443,3 @@ module.exports = {
 };
 
 module.exports.createWelcomeCard = createWelcomeCard;
-module.exports.createBotCard = createBotCard;
