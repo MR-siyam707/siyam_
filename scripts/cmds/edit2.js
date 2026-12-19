@@ -46,8 +46,8 @@ async function getApiBaseUrl() {
 
 module.exports = {
   config: {
-    name: "edit3",
-    aliases: ["dalle3", "dall-e"],
+    name: "edit2",
+    aliases: ["dalle2", "dall-e"],
     version: "2.5",
     author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
     countDown: 5,
