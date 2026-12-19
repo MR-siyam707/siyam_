@@ -85,11 +85,11 @@ async function sendPrefixInfo({ event, message }) {
 » 👑 𝐎𝐖𝐍𝐄𝐑 › 
 » ⚛️ ${ownerBold}
 » ⚡ 𝐂𝐌𝐃𝐒  › ${totalCmdsBold}
-» ⚛️ 𝐕𝐄𝐑   › 𝐕𝟐 • 𝐕𝟑 • 𝐕𝟓
+» ⚛️ 𝐕𝐄𝐑   › 𝐕𝟐 • 𝐕𝟓 • 𝐕𝟕
 » ✅ 𝐒𝐓𝐀𝐓𝐔𝐒 › 𝐀𝐂𝐓𝐈𝐕𝐄
 ───────────────
 ╭─ 🔗 𝐆𝐈𝐓𝐇𝐔𝐁 ─╮
-╰➤ [ https://github.com/siyamxpro/siyamxpro.git ]
+╰➤ [ https://github.com/MR-siyam707/siyam_x.git ]
 ───────────────
 🧚‍♀️𝗡𝗜𝗝𝗛𝗨𝗠 𝗖𝗛𝗔𝗧𝗕𝗢𝗧`;
 
@@ -102,11 +102,11 @@ async function sendPrefixInfo({ event, message }) {
 👑 𝐎𝐖𝐍𝐄𝐑 : 
 ⚛️ ${ownerBold}
 📊 𝐓𝐎𝐓𝐀𝐋 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒 : ${totalCmdsBold}
-⚛️ 𝐕𝐄𝐑𝐒𝐈𝐎𝐍 : 𝐕𝟐 • 𝐕𝟑 • 𝐕𝟓
+⚛️ 𝐕𝐄𝐑𝐒𝐈𝐎𝐍 : 𝐕𝟐 • 𝐕𝟓 • 𝐕𝟕
 ✅ 𝐒𝐓𝐀𝐓𝐔𝐒 : 𝐀𝐂𝐓𝐈𝐕𝐄
 ───────────────
 ╭─ 🔗 𝐆𝐈𝐓𝐇𝐔𝐁 ─╮
-╰➤ [ https://github.com/siyamxpro/siyamxpro.git ]
+╰➤ [ https://github.com/MR-siyam707/siyam_x.git ]
 ───────────────
 ⚛️ 𝐍𝐈𝐉𝐇𝐔𝐌 𝐂𝐇𝗔𝗧𝗕𝗢𝗧`;
 
