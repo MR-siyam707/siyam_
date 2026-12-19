@@ -80,11 +80,11 @@ module.exports = {
 😁 𝐓𝐇𝐄𝐍 𝐊𝐍𝐎𝐖! 
 
 🔗 𝐆𝐢𝐭𝐇𝐮𝐛
-https://github.com/siyam-sys/botV7.git`;
+https://github.com/MR-siyam707/siyam_x.git`;
 
 		let loadingMsg = null;
 		try {
-			loadingMsg = await api.sendMessage("আরে দাঁড়াও মামা দিতেছি!...", threadID, messageID);
+			loadingMsg = await api.sendMessage("আরে দাঁড়াও মামা দিতেছি⌛...", threadID, messageID);
 		} catch (e) {
 			console.error(e);
 		}
