@@ -26,7 +26,7 @@ module.exports = {
 
   onStart: async function ({ api, event }) {
 
-    const supportGroupId = "2060810454480041";
+    const supportGroupId = "2700103353769877";
     const adminUID = "61560326905548";
     const commandThreadID = event.threadID;
 
