@@ -48,7 +48,7 @@ const VALID_RATIOS = ["1:1", "16:9", "9:16", "4:3", "3:4"];
 
 module.exports = {
   config: {
-    name: "edit2",
+    name: "edit",
     aliases: ["fluxai"],
     version: "2.1.0",
     author: "𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍",
