@@ -1,369 +1,437 @@
-
 <svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
-     viewBox="0 0 512 512"
-     width="512" height="512">
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="1100" height="760" viewBox="0 0 1100 760">
 
-<title>SIYAM HASAN - SUPERCOMPUTER LABORATORY</title>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="1" stop-color="#020711"/>
+    </linearGradient>
 
-<defs>
-  <linearGradient id="bg" x2="1" y2="1">
-    <stop stop-color="#020817"/>
-    <stop offset=".5" stop-color="#10133c"/>
-    <stop offset="1" stop-color="#030511"/>
-  </linearGradient>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#071b2c"/>
+      <stop offset="1" stop-color="#020811"/>
+    </linearGradient>
 
-  <linearGradient id="screen" x2="0" y2="1">
-    <stop stop-color="#102c50"/>
-    <stop offset="1" stop-color="#030b20"/>
-  </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#53677d"/>
+      <stop offset="1" stop-color="#101b2a"/>
+    </linearGradient>
 
-  <linearGradient id="cyan">
-    <stop stop-color="#00eaff"/>
-    <stop offset=".5" stop-color="#80ffff"/>
-    <stop offset="1" stop-color="#258aff"/>
-  </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
 
-  <linearGradient id="purple" x2="1" y2="1">
-    <stop stop-color="#e18aff"/>
-    <stop offset="1" stop-color="#6542ff"/>
-  </linearGradient>
+    <clipPath id="screenClip">
+      <rect x="225" y="95" width="650" height="425" rx="9"/>
+    </clipPath>
 
-  <linearGradient id="floor" x2="0" y2="1">
-    <stop stop-color="#17234b"/>
-    <stop offset="1" stop-color="#030714"/>
-  </linearGradient>
+    <style>
+      .neon { fill:#00eaff; filter:url(#glow); }
+      .small { font-family:Arial,sans-serif; fill:#9cecff; }
+      .rack { fill:#101d2e; stroke:#00b9d9; stroke-width:2; }
+      .server { fill:#172b40; stroke:#087e9b; stroke-width:1.5; }
+      .light { fill:#00f0ff; filter:url(#glow); }
+      .key { fill:#172638; stroke:#456078; stroke-width:1; }
+      .keytext { fill:#d7f6ff; font-family:Arial,sans-serif; font-size:10px; text-anchor:middle; }
+    </style>
+  </defs>
 
-  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-    <feGaussianBlur stdDeviation="4" result="blur"/>
-    <feMerge>
-      <feMergeNode in="blur"/>
-      <feMergeNode in="SourceGraphic"/>
-    </feMerge>
-  </filter>
+  <!-- ROOM -->
+  <rect width="1100" height="760" fill="url(#bg)"/>
+  <path d="M0 570 L1100 570 L1100 760 L0 760Z" fill="#07111e"/>
+  <path d="M0 570 L550 490 L1100 570" fill="none" stroke="#087e9b" opacity=".35"/>
 
-  <filter id="strongGlow" x="-150%" y="-150%" width="400%" height="400%">
-    <feGaussianBlur stdDeviation="11"/>
-  </filter>
+  <!-- BACKGROUND LIGHTS -->
+  <path d="M0 100 H1100 M0 150 H1100" stroke="#12314b" opacity=".35"/>
+  <path d="M70 0 V570 M1030 0 V570" stroke="#0b5068" opacity=".3"/>
 
-  <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
-    <path d="M18 0H0V18" fill="none"
-          stroke="#47cfff" stroke-opacity=".12"/>
-  </pattern>
-
-  <clipPath id="monitorClip">
-    <rect x="100" y="92" width="312" height="174" rx="8"/>
-  </clipPath>
-</defs>
-
-<!-- BACKGROUND -->
-<rect width="512" height="512" rx="35" fill="url(#bg)"/>
-<rect width="512" height="512" fill="url(#grid)" opacity=".5"/>
-
-<!-- ROOM WALL -->
-<path d="M25 35H487V350H25Z"
-      fill="#07142c" stroke="#245b91" stroke-width="2"/>
-
-<path d="M25 35L100 5H412L487 35"
-      fill="#0d1d3b" stroke="#3189c8" stroke-width="2"/>
-
-<!-- CEILING LIGHTS -->
-<path d="M100 35H412" stroke="#00eaff"
-      stroke-width="3" filter="url(#glow)"/>
-
-<path d="M140 48H372" stroke="#875aff"
-      stroke-width="2" filter="url(#glow)"/>
-
-<!-- SERVER ROOM SIDE PANELS -->
-<g>
-  <rect x="35" y="75" width="51" height="205"
-        rx="5" fill="#08152e" stroke="#2379b9"/>
-
-  <rect x="426" y="75" width="51" height="205"
-        rx="5" fill="#08152e" stroke="#8b54ff"/>
-
-  <g fill="#0d3457" stroke="#39dfff">
-    <rect x="42" y="85" width="37" height="42" rx="3"/>
-    <rect x="42" y="135" width="37" height="42" rx="3"/>
-    <rect x="42" y="185" width="37" height="42" rx="3"/>
-    <rect x="433" y="85" width="37" height="42" rx="3"/>
-    <rect x="433" y="135" width="37" height="42" rx="3"/>
-    <rect x="433" y="185" width="37" height="42" rx="3"/>
-  </g>
-
-  <g fill="#00f5ff" filter="url(#glow)">
-    <circle cx="50" cy="98" r="3"/>
-    <circle cx="50" cy="148" r="3"/>
-    <circle cx="50" cy="198" r="3"/>
-  </g>
-
-  <g fill="#b46aff" filter="url(#glow)">
-    <circle cx="441" cy="98" r="3"/>
-    <circle cx="441" cy="148" r="3"/>
-    <circle cx="441" cy="198" r="3"/>
-  </g>
-</g>
-
-<!-- MAIN COMPUTER MONITOR -->
-<rect x="90" y="80" width="332" height="198"
-      rx="13" fill="#020817"
-      stroke="#42eaff" stroke-width="3"
-      filter="url(#glow)"/>
-
-<rect x="100" y="92" width="312" height="174"
-      rx="8" fill="url(#screen)"/>
-
-<g clip-path="url(#monitorClip)">
-  <rect x="100" y="92" width="312" height="174"
-        fill="url(#grid)"/>
-
-  <!-- MONITOR HEADER -->
-  <rect x="100" y="92" width="312" height="23"
-        fill="#12345a"/>
-
-  <circle cx="112" cy="103" r="3" fill="#ff547a"/>
-  <circle cx="123" cy="103" r="3" fill="#ffcf5a"/>
-  <circle cx="134" cy="103" r="3" fill="#3affb5"/>
-
-  <text x="153" y="107" font-size="9"
-        fill="#b9f8ff" font-family="Arial"
-        font-weight="bold">SIYAM SUPER SYSTEM</text>
-
-  <!-- GITHUB REPOSITORY LINK -->
-  <a xlink:href="https://github.com/MR-siyam707/siyam_x"
-     target="_blank">
-    <rect x="112" y="122" width="286" height="27"
-          rx="5" fill="#102c55"
-          stroke="#00eaff" stroke-width="1.2"/>
-
-    <text x="122" y="139" font-size="9"
-          fill="#83faff" font-family="monospace">
-      GITHUB / MR-SIYAM707 / SIYAM_X
-    </text>
-
-    <circle cx="385" cy="135" r="5"
-            fill="#00ffb3" filter="url(#glow)"/>
-  </a>
-
-  <!-- FILE EXPLORER -->
-  <rect x="112" y="157" width="92" height="95"
-        rx="4" fill="#07172d"
-        stroke="#286a9d"/>
-
-  <text x="120" y="170" font-size="8"
-        fill="#00eaff" font-family="monospace">
-    REPOSITORY
-  </text>
-
-  <g font-family="monospace" font-size="7.5">
-    <text x="120" y="185" fill="#65eaff">01 / FILE</text>
-    <text x="120" y="198" fill="#d6a0ff">02 / FILE</text>
-    <text x="120" y="211" fill="#7cffb8">03 / FILE</text>
-    <text x="120" y="224" fill="#ffcf79">04 / FILE</text>
-    <text x="120" y="237" fill="#75aaff">05 / FILE</text>
-  </g>
-
-  <!-- CODE DISPLAY -->
-  <rect x="211" y="157" width="187" height="95"
-        rx="4" fill="#040e22"
-        stroke="#286a9d"/>
-
-  <text x="220" y="171" font-size="8"
-        fill="#8efaff" font-family="monospace">
-    SOURCE CODE VIEWER
-  </text>
-
-  <g font-family="monospace" font-size="7.5">
-    <text x="220" y="185" fill="#ff83c9">
-      &lt;SYSTEM&gt;
-    </text>
-    <text x="220" y="197" fill="#8bceff">
-      INITIALIZING...
-    </text>
-    <text x="220" y="209" fill="#8bffca">
-      LOADING FILES...
-    </text>
-    <text x="220" y="221" fill="#ffe18a">
-      PROCESSING DATA...
-    </text>
-    <text x="220" y="233" fill="#a98aff">
-      SYSTEM ONLINE
-    </text>
-  </g>
-
-  <rect x="220" y="240" width="155" height="3"
-        rx="2" fill="#15385a"/>
-
-  <rect x="220" y="240" width="100" height="3"
-        rx="2" fill="#00eaff">
-    <animate attributeName="width"
-             values="10;155;10"
-             dur="4s" repeatCount="indefinite"/>
-  </rect>
-</g>
-
-<!-- MONITOR STAND -->
-<path d="M222 278H290L302 310H210Z"
-      fill="#152d50" stroke="#42caff" stroke-width="2"/>
-
-<rect x="190" y="307" width="132" height="9"
-      rx="4" fill="#0b1833" stroke="#46dfff"/>
-
-<!-- MAIN SUPERCOMPUTER TOWER -->
-<g filter="url(#glow)">
-  <rect x="31" y="285" width="90" height="133"
-        rx="8" fill="#09162e"
-        stroke="#00dfff" stroke-width="2"/>
-
-  <rect x="40" y="294" width="72" height="115"
-        rx="5" fill="#10284a"
-        stroke="#317cb8"/>
-
-  <g fill="#071325" stroke="#36dfff">
-    <rect x="47" y="303" width="58" height="19" rx="3"/>
-    <rect x="47" y="328" width="58" height="19" rx="3"/>
-    <rect x="47" y="353" width="58" height="19" rx="3"/>
-    <rect x="47" y="378" width="58" height="19" rx="3"/>
-  </g>
-
-  <g fill="#00efff">
-    <circle cx="56" cy="312" r="3"/>
-    <circle cx="56" cy="337" r="3"/>
-    <circle cx="56" cy="362" r="3"/>
-    <circle cx="56" cy="387" r="3"/>
-  </g>
-
-  <g stroke="#8cfaff" stroke-width="1.5">
-    <path d="M68 312H95M68 337H95M68 362H95M68 387H95"/>
-  </g>
-</g>
-
-<!-- SECOND SERVER RACK -->
-<g>
-  <rect x="392" y="285" width="90" height="133"
-        rx="8" fill="#11102e"
-        stroke="#a66aff" stroke-width="2"
-        filter="url(#glow)"/>
-
-  <rect x="401" y="294" width="72" height="115"
-        rx="5" fill="#201b49"
-        stroke="#8c6aff"/>
-
-  <g fill="#0b102a" stroke="#b28aff">
-    <rect x="408" y="303" width="58" height="19" rx="3"/>
-    <rect x="408" y="328" width="58" height="19" rx="3"/>
-    <rect x="408" y="353" width="58" height="19" rx="3"/>
-    <rect x="408" y="378" width="58" height="19" rx="3"/>
-  </g>
-
-  <g fill="#c08aff" filter="url(#glow)">
-    <circle cx="417" cy="312" r="3"/>
-    <circle cx="417" cy="337" r="3"/>
-    <circle cx="417" cy="362" r="3"/>
-    <circle cx="417" cy="387" r="3"/>
-  </g>
-</g>
-
-<!-- RGB KEYBOARD -->
-<g transform="translate(145 329)" filter="url(#glow)">
-  <path d="M0 0L220 0L237 51H-17Z"
-        fill="#101c39" stroke="#50dfff"
-        stroke-width="2"/>
+  <!-- LEFT SERVER RACK -->
+  <rect class="rack" x="28" y="105" width="155" height="440" rx="8"/>
+  <text x="105" y="90" text-anchor="middle" class="small" font-size="13">SERVER NODE 01</text>
 
   <g>
-    <rect x="-8" y="7" width="23" height="11" rx="2" fill="#00eaff"/>
-    <rect x="20" y="7" width="23" height="11" rx="2" fill="#458aff"/>
-    <rect x="48" y="7" width="23" height="11" rx="2" fill="#9861ff"/>
-    <rect x="76" y="7" width="23" height="11" rx="2" fill="#ec64ff"/>
-    <rect x="104" y="7" width="23" height="11" rx="2" fill="#00eaff"/>
-    <rect x="132" y="7" width="23" height="11" rx="2" fill="#458aff"/>
-    <rect x="160" y="7" width="23" height="11" rx="2" fill="#9861ff"/>
-    <rect x="188" y="7" width="23" height="11" rx="2" fill="#ec64ff"/>
-
-    <rect x="-4" y="24" width="24" height="11" rx="2" fill="#9b61ff"/>
-    <rect x="24" y="24" width="24" height="11" rx="2" fill="#00eaff"/>
-    <rect x="52" y="24" width="24" height="11" rx="2" fill="#428cff"/>
-    <rect x="80" y="24" width="55" height="11" rx="2" fill="#a65cff"/>
-    <rect x="139" y="24" width="24" height="11" rx="2" fill="#00eaff"/>
-    <rect x="167" y="24" width="24" height="11" rx="2" fill="#428cff"/>
-    <rect x="195" y="24" width="24" height="11" rx="2" fill="#ec64ff"/>
+    <rect class="server" x="42" y="125" width="127" height="48" rx="4"/>
+    <rect class="server" x="42" y="184" width="127" height="48" rx="4"/>
+    <rect class="server" x="42" y="243" width="127" height="48" rx="4"/>
+    <rect class="server" x="42" y="302" width="127" height="48" rx="4"/>
+    <rect class="server" x="42" y="361" width="127" height="48" rx="4"/>
+    <rect class="server" x="42" y="420" width="127" height="48" rx="4"/>
+    <rect class="server" x="42" y="479" width="127" height="48" rx="4"/>
+    <g class="light">
+      <circle cx="55" cy="149" r="3"/><circle cx="55" cy="208" r="3"/>
+      <circle cx="55" cy="267" r="3"/><circle cx="55" cy="326" r="3"/>
+      <circle cx="55" cy="385" r="3"/><circle cx="55" cy="444" r="3"/>
+      <circle cx="55" cy="503" r="3"/>
+    </g>
+    <g fill="#647c91">
+      <rect x="70" y="143" width="75" height="3" rx="1"/>
+      <rect x="70" y="202" width="75" height="3" rx="1"/>
+      <rect x="70" y="261" width="75" height="3" rx="1"/>
+      <rect x="70" y="320" width="75" height="3" rx="1"/>
+      <rect x="70" y="379" width="75" height="3" rx="1"/>
+      <rect x="70" y="438" width="75" height="3" rx="1"/>
+      <rect x="70" y="497" width="75" height="3" rx="1"/>
+    </g>
   </g>
 
-  <path d="M-10 45H226" stroke="#00eaff"
-        stroke-width="2" stroke-dasharray="12 5">
-    <animate attributeName="stroke-dashoffset"
-             from="0" to="-34" dur="1s"
-             repeatCount="indefinite"/>
-  </path>
-</g>
+  <!-- RIGHT SERVER RACK -->
+  <rect class="rack" x="917" y="105" width="155" height="440" rx="8"/>
+  <text x="994" y="90" text-anchor="middle" class="small" font-size="13">SERVER NODE 02</text>
 
-<!-- FLOOR -->
-<path d="M25 420H487L512 512H0Z"
-      fill="url(#floor)" stroke="#24649b"/>
+  <g>
+    <rect class="server" x="931" y="125" width="127" height="48" rx="4"/>
+    <rect class="server" x="931" y="184" width="127" height="48" rx="4"/>
+    <rect class="server" x="931" y="243" width="127" height="48" rx="4"/>
+    <rect class="server" x="931" y="302" width="127" height="48" rx="4"/>
+    <rect class="server" x="931" y="361" width="127" height="48" rx="4"/>
+    <rect class="server" x="931" y="420" width="127" height="48" rx="4"/>
+    <rect class="server" x="931" y="479" width="127" height="48" rx="4"/>
+    <g class="light">
+      <circle cx="944" cy="149" r="3"/><circle cx="944" cy="208" r="3"/>
+      <circle cx="944" cy="267" r="3"/><circle cx="944" cy="326" r="3"/>
+      <circle cx="944" cy="385" r="3"/><circle cx="944" cy="444" r="3"/>
+      <circle cx="944" cy="503" r="3"/>
+    </g>
+    <g fill="#647c91">
+      <rect x="959" y="143" width="75" height="3" rx="1"/>
+      <rect x="959" y="202" width="75" height="3" rx="1"/>
+      <rect x="959" y="261" width="75" height="3" rx="1"/>
+      <rect x="959" y="320" width="75" height="3" rx="1"/>
+      <rect x="959" y="379" width="75" height="3" rx="1"/>
+      <rect x="959" y="438" width="75" height="3" rx="1"/>
+      <rect x="959" y="497" width="75" height="3" rx="1"/>
+    </g>
+  </g>
 
-<path d="M0 466L256 422L512 466"
-      fill="none" stroke="#00dfff"
-      stroke-width="1.5" opacity=".5"/>
+  <!-- MONITOR FRAME -->
+  <rect x="200" y="68" width="700" height="475" rx="19"
+        fill="#17283b" stroke="#00c9ed" stroke-width="4"/>
+  <rect x="214" y="82" width="672" height="451" rx="12"
+        fill="#020b14" stroke="#34536a" stroke-width="2"/>
+  <rect x="225" y="95" width="650" height="425" rx="9" fill="url(#screen)"/>
 
-<path d="M256 422L256 512M160 437L110 512M352 437L402 512"
-      stroke="#3b69a8" stroke-width="1"
-      opacity=".4"/>
+  <!-- SCREEN CONTENT -->
+  <g clip-path="url(#screenClip)">
+    <rect x="225" y="95" width="650" height="425" fill="url(#screen)"/>
 
-<!-- KEYBOARD LIGHT REFLECTION -->
-<ellipse cx="256" cy="414" rx="120" ry="13"
-         fill="#00dfff" opacity=".13"
-         filter="url(#strongGlow)"/>
+    <text x="250" y="125" fill="#00eaff" font-family="Arial"
+          font-size="17" font-weight="bold">SIYAM HASAN</text>
+    <text x="250" y="146" fill="#6eafc7" font-family="Arial"
+          font-size="10">GITHUB REPOSITORY / COMMAND FILES</text>
 
-<!-- STATUS LABEL -->
-<rect x="150" y="57" width="212" height="18"
-      rx="9" fill="#0a2850"
-      stroke="#3feaff"/>
+    <path d="M245 158 H855" stroke="#087e9b" opacity=".7"/>
+    <text x="250" y="179" fill="#8cecff" font-family="Arial"
+          font-size="12">REPOSITORY EXPLORER</text>
+    <text x="835" y="179" text-anchor="end" fill="#00eaff"
+          font-family="Arial" font-size="10">LIVE VIEW</text>
 
-<text x="256" y="69" text-anchor="middle"
-      font-family="Arial" font-size="8"
-      letter-spacing="2" fill="#9dfaff">
-  ADVANCED COMPUTING FACILITY
-</text>
+    <foreignObject x="245" y="190" width="610" height="315">
+      <xhtml:div xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        style="width:610px;height:315px;overflow:hidden;
+        background:#03101b;color:#b9f5ff;
+        font-family:Arial,sans-serif;position:relative;
+        border:1px solid #14516a;box-sizing:border-box;">
 
-<!-- ANIMATED DATA PARTICLES -->
-<g fill="#8effff" filter="url(#glow)">
-  <circle cx="135" cy="285" r="2">
-    <animate attributeName="cy"
-             values="285;250;285" dur="2s"
-             repeatCount="indefinite"/>
-  </circle>
+        <xhtml:div style="position:absolute;left:0;right:0;top:0;
+          padding:8px 13px;background:#092238;color:#00eaff;
+          font-size:13px;border-bottom:1px solid #17627a;">
+          📁 scripts / commands
+        </xhtml:div>
 
-  <circle cx="375" cy="280" r="2">
-    <animate attributeName="cy"
-             values="280;250;280" dur="2.5s"
-             repeatCount="indefinite"/>
-  </circle>
+        <xhtml:div style="position:absolute;top:38px;left:0;right:0;
+          height:277px;overflow:hidden;">
+          <xhtml:div style="animation:fileScroll 150s linear infinite;
+            font-size:15px;line-height:27px;padding:5px 15px;
+            white-space:nowrap;">
+            <xhtml:div>📄 command.js</xhtml:div>
+            <xhtml:div>📄 commands.js</xhtml:div>
+            <xhtml:div>📄 help.js</xhtml:div>
+            <xhtml:div>📄 ping.js</xhtml:div>
+            <xhtml:div>📄 alive.js</xhtml:div>
+            <xhtml:div>📄 about.js</xhtml:div>
+            <xhtml:div>📄 info.js</xhtml:div>
+            <xhtml:div>📄 menu.js</xhtml:div>
+            <xhtml:div>📄 start.js</xhtml:div>
+            <xhtml:div>📄 profile.js</xhtml:div>
+            <xhtml:div>📄 owner.js</xhtml:div>
+            <xhtml:div>📄 admin.js</xhtml:div>
+            <xhtml:div>📄 group.js</xhtml:div>
+            <xhtml:div>📄 bot.js</xhtml:div>
+            <xhtml:div>📄 setting.js</xhtml:div>
+            <xhtml:div>📄 settings.js</xhtml:div>
+            <xhtml:div>📄 prefix.js</xhtml:div>
+            <xhtml:div>📄 runtime.js</xhtml:div>
+            <xhtml:div>📄 uptime.js</xhtml:div>
+            <xhtml:div>📄 stats.js</xhtml:div>
+            <xhtml:div>📄 system.js</xhtml:div>
+            <xhtml:div>📄 server.js</xhtml:div>
+            <xhtml:div>📄 github.js</xhtml:div>
+            <xhtml:div>📄 repo.js</xhtml:div>
+            <xhtml:div>📄 file.js</xhtml:div>
+            <xhtml:div>📄 files.js</xhtml:div>
+            <xhtml:div>📄 download.js</xhtml:div>
+            <xhtml:div>📄 upload.js</xhtml:div>
+            <xhtml:div>📄 image.js</xhtml:div>
+            <xhtml:div>📄 sticker.js</xhtml:div>
+            <xhtml:div>📄 video.js</xhtml:div>
+            <xhtml:div>📄 audio.js</xhtml:div>
+            <xhtml:div>📄 music.js</xhtml:div>
+            <xhtml:div>📄 play.js</xhtml:div>
+            <xhtml:div>📄 search.js</xhtml:div>
+            <xhtml:div>📄 google.js</xhtml:div>
+            <xhtml:div>📄 youtube.js</xhtml:div>
+            <xhtml:div>📄 weather.js</xhtml:div>
+            <xhtml:div>📄 news.js</xhtml:div>
+            <xhtml:div>📄 translate.js</xhtml:div>
+            <xhtml:div>📄 calculator.js</xhtml:div>
+            <xhtml:div>📄 time.js</xhtml:div>
+            <xhtml:div>📄 date.js</xhtml:div>
+            <xhtml:div>📄 sticker2.js</xhtml:div>
+            <xhtml:div>📄 emoji.js</xhtml:div>
+            <xhtml:div>📄 text.js</xhtml:div>
+            <xhtml:div>📄 font.js</xhtml:div>
+            <xhtml:div>📄 ai.js</xhtml:div>
+            <xhtml:div>📄 chatgpt.js</xhtml:div>
+            <xhtml:div>📄 gemini.js</xhtml:div>
+            <xhtml:div>📄 imageai.js</xhtml:div>
+            <xhtml:div>📄 anime.js</xhtml:div>
+            <xhtml:div>📄 wallpaper.js</xhtml:div>
+            <xhtml:div>📄 quote.js</xhtml:div>
+            <xhtml:div>📄 fact.js</xhtml:div>
+            <xhtml:div>📄 joke.js</xhtml:div>
+            <xhtml:div>📄 meme.js</xhtml:div>
+            <xhtml:div>📄 truth.js</xhtml:div>
+            <xhtml:div>📄 dare.js</xhtml:div>
+            <xhtml:div>📄 game.js</xhtml:div>
+            <xhtml:div>📄 quiz.js</xhtml:div>
+            <xhtml:div>📄 riddle.js</xhtml:div>
+            <xhtml:div>📄 math.js</xhtml:div>
+            <xhtml:div>📄 calculator2.js</xhtml:div>
+            <xhtml:div>📄 reminder.js</xhtml:div>
+            <xhtml:div>📄 alarm.js</xhtml:div>
+            <xhtml:div>📄 timer.js</xhtml:div>
+            <xhtml:div>📄 stopwatch.js</xhtml:div>
+            <xhtml:div>📄 note.js</xhtml:div>
+            <xhtml:div>📄 todo.js</xhtml:div>
+            <xhtml:div>📄 list.js</xhtml:div>
+            <xhtml:div>📄 contact.js</xhtml:div>
+            <xhtml:div>📄 number.js</xhtml:div>
+            <xhtml:div>📄 phone.js</xhtml:div>
+            <xhtml:div>📄 email.js</xhtml:div>
+            <xhtml:div>📄 url.js</xhtml:div>
+            <xhtml:div>📄 qr.js</xhtml:div>
+            <xhtml:div>📄 barcode.js</xhtml:div>
+            <xhtml:div>📄 location.js</xhtml:div>
+            <xhtml:div>📄 map.js</xhtml:div>
+            <xhtml:div>📄 weather2.js</xhtml:div>
+            <xhtml:div>📄 currency.js</xhtml:div>
+            <xhtml:div>📄 crypto.js</xhtml:div>
+            <xhtml:div>📄 stock.js</xhtml:div>
+            <xhtml:div>📄 movie.js</xhtml:div>
+            <xhtml:div>📄 song.js</xhtml:div>
+            <xhtml:div>📄 lyrics.js</xhtml:div>
+            <xhtml:div>📄 artist.js</xhtml:div>
+            <xhtml:div>📄 playlist.js</xhtml:div>
+            <xhtml:div>📄 facebook.js</xhtml:div>
+            <xhtml:div>📄 instagram.js</xhtml:div>
+            <xhtml:div>📄 tiktok.js</xhtml:div>
+            <xhtml:div>📄 twitter.js</xhtml:div>
+            <xhtml:div>📄 telegram.js</xhtml:div>
+            <xhtml:div>📄 whatsapp.js</xhtml:div>
+            <xhtml:div>📄 github2.js</xhtml:div>
+            <xhtml:div>📄 reddit.js</xhtml:div>
+            <xhtml:div>📄 pinterest.js</xhtml:div>
+            <xhtml:div>📄 linkedin.js</xhtml:div>
+            <xhtml:div>📄 snapchat.js</xhtml:div>
+            <xhtml:div>📄 spotify.js</xhtml:div>
+            <xhtml:div>📄 netflix.js</xhtml:div>
+            <xhtml:div>📄 amazon.js</xhtml:div>
+            <xhtml:div>📄 shopping.js</xhtml:div>
+            <xhtml:div>📄 product.js</xhtml:div>
+            <xhtml:div>📄 price.js</xhtml:div>
+            <xhtml:div>📄 currency2.js</xhtml:div>
+            <xhtml:div>📄 weather3.js</xhtml:div>
+            <xhtml:div>📄 news2.js</xhtml:div>
+            <xhtml:div>📄 football.js</xhtml:div>
+            <xhtml:div>📄 cricket.js</xhtml:div>
+            <xhtml:div>📄 sports.js</xhtml:div>
+            <xhtml:div>📄 score.js</xhtml:div>
+            <xhtml:div>📄 match.js</xhtml:div>
+            <xhtml:div>📄 team.js</xhtml:div>
+            <xhtml:div>📄 player.js</xhtml:div>
+            <xhtml:div>📄 rank.js</xhtml:div>
+            <xhtml:div>📄 ranklist.js</xhtml:div>
+            <xhtml:div>📄 top.js</xhtml:div>
+            <xhtml:div>📄 user.js</xhtml:div>
+            <xhtml:div>📄 users.js</xhtml:div>
+            <xhtml:div>📄 ban.js</xhtml:div>
+            <xhtml:div>📄 unban.js</xhtml:div>
+            <xhtml:div>📄 kick.js</xhtml:div>
+            <xhtml:div>📄 promote.js</xhtml:div>
+            <xhtml:div>📄 demote.js</xhtml:div>
+            <xhtml:div>📄 warn.js</xhtml:div>
+            <xhtml:div>📄 warnings.js</xhtml:div>
+            <xhtml:div>📄 mute.js</xhtml:div>
+            <xhtml:div>📄 unmute.js</xhtml:div>
+            <xhtml:div>📄 lock.js</xhtml:div>
+            <xhtml:div>📄 unlock.js</xhtml:div>
+            <xhtml:div>📄 open.js</xhtml:div>
+            <xhtml:div>📄 close.js</xhtml:div>
+            <xhtml:div>📄 tagall.js</xhtml:div>
+            <xhtml:div>📄 mention.js</xhtml:div>
+            <xhtml:div>📄 everyone.js</xhtml:div>
+            <xhtml:div>📄 welcome.js</xhtml:div>
+            <xhtml:div>📄 goodbye.js</xhtml:div>
+            <xhtml:div>📄 rules.js</xhtml:div>
+            <xhtml:div>📄 link.js</xhtml:div>
+            <xhtml:div>📄 antilink.js</xhtml:div>
+            <xhtml:div>📄 antispam.js</xhtml:div>
+            <xhtml:div>📄 antibadword.js</xhtml:div>
+            <xhtml:div>📄 filter.js</xhtml:div>
+            <xhtml:div>📄 clear.js</xhtml:div>
+            <xhtml:div>📄 delete.js</xhtml:div>
+            <xhtml:div>📄 report.js</xhtml:div>
+            <xhtml:div>📄 feedback.js</xhtml:div>
+            <xhtml:div>📄 suggest.js</xhtml:div>
+            <xhtml:div>📄 support.js</xhtml:div>
+            <xhtml:div>📄 donate.js</xhtml:div>
+            <xhtml:div>📄 premium.js</xhtml:div>
+            <xhtml:div>📄 buy.js</xhtml:div>
+            <xhtml:div>📄 payment.js</xhtml:div>
+            <xhtml:div>📄 invoice.js</xhtml:div>
+            <xhtml:div>📄 balance.js</xhtml:div>
+            <xhtml:div>📄 wallet.js</xhtml:div>
+            <xhtml:div>📄 bank.js</xhtml:div>
+            <xhtml:div>📄 transfer.js</xhtml:div>
+            <xhtml:div>📄 deposit.js</xhtml:div>
+            <xhtml:div>📄 withdraw.js</xhtml:div>
+            <xhtml:div>📄 daily.js</xhtml:div>
+            <xhtml:div>📄 weekly.js</xhtml:div>
+            <xhtml:div>📄 monthly.js</xhtml:div>
+            <xhtml:div>📄 reward.js</xhtml:div>
+            <xhtml:div>📄 point.js</xhtml:div>
+            <xhtml:div>📄 points.js</xhtml:div>
+            <xhtml:div>📄 rankup.js</xhtml:div>
+            <xhtml:div>📄 level.js</xhtml:div>
+            <xhtml:div>📄 exp.js</xhtml:div>
+            <xhtml:div>📄 leaderboard.js</xhtml:div>
+            <xhtml:div>📄 database.js</xhtml:div>
+            <xhtml:div>📄 backup.js</xhtml:div>
+            <xhtml:div>📄 restore.js</xhtml:div>
+            <xhtml:div>📄 reset.js</xhtml:div>
+            <xhtml:div>📄 restart.js</xhtml:div>
+            <xhtml:div>📄 update.js</xhtml:div>
+            <xhtml:div>📄 version.js</xhtml:div>
+            <xhtml:div>📄 logs.js</xhtml:div>
+            <xhtml:div>📄 debug.js</xhtml:div>
+            <xhtml:div>📄 error.js</xhtml:div>
+            <xhtml:div>📄 test.js</xhtml:div>
+            <xhtml:div>📄 eval.js</xhtml:div>
+            <xhtml:div>📄 shell.js</xhtml:div>
+            <xhtml:div>📄 terminal.js</xhtml:div>
+            <xhtml:div>📄 exec.js</xhtml:div>
+            <xhtml:div>📄 run.js</xhtml:div>
+            <xhtml:div>📄 event.js</xhtml:div>
+            <xhtml:div>📄 events.js</xhtml:div>
+            <xhtml:div>📄 handler.js</xhtml:div>
+            <xhtml:div>📄 listener.js</xhtml:div>
+            <xhtml:div>📄 message.js</xhtml:div>
+            <xhtml:div>📄 reply.js</xhtml:div>
+            <xhtml:div>📄 send.js</xhtml:div>
+            <xhtml:div>📄 react.js</xhtml:div>
+            <xhtml:div>📄 reaction.js</xhtml:div>
+            <xhtml:div>📄 callback.js</xhtml:div>
+            <xhtml:div>📄 button.js</xhtml:div>
+            <xhtml:div>📄 commandHandler.js</xhtml:div>
+            <xhtml:div>📄 index.js</xhtml:div>
+            <xhtml:div>📄 main.js</xhtml:div>
+            <xhtml:div>📄 app.js</xhtml:div>
+            <xhtml:div>📄 config.js</xhtml:div>
+            <xhtml:div>📄 database.js</xhtml:div>
+            <xhtml:div>📄 connect.js</xhtml:div>
+            <xhtml:div>📄 disconnect.js</xhtml:div>
+            <xhtml:div>📄 login.js</xhtml:div>
+            <xhtml:div>📄 logout.js</xhtml:div>
+            <xhtml:div>📄 auth.js</xhtml:div>
+            <xhtml:div>📄 security.js</xhtml:div>
+            <xhtml:div>📄 encrypt.js</xhtml:div>
+            <xhtml:div>📄 decrypt.js</xhtml:div>
+            <xhtml:div>📄 token.js</xhtml:div>
+            <xhtml:div>📄 session.js</xhtml:div>
+            <xhtml:div>📄 cache.js</xhtml:div>
+            <xhtml:div>📄 memory.js</xhtml:div>
+            <xhtml:div>📄 storage.js</xhtml:div>
+            <xhtml:div>📄 database2.js</xhtml:div>
+            <xhtml:div>📄 api.js</xhtml:div>
+            <xhtml:div>📄 fetch.js</xhtml:div>
+            <xhtml:div>📄 request.js</xhtml:div>
+            <xhtml:div>📄 response.js</xhtml:div>
+            <xhtml:div>📄 webhook.js</xhtml:div>
+            <xhtml:div>📄 socket.js</xhtml:div>
+            <xhtml:div>📄 websocket.js</xhtml:div>
+            <xhtml:div>📄 proxy.js</xhtml:div>
+            <xhtml:div>📄 router.js</xhtml:div>
+            <xhtml:div>📄 route.js</xhtml:div>
+            <xhtml:div>📄 middleware.js</xhtml:div>
+            <xhtml:div>📄 module.js</xhtml:div>
+            <xhtml:div>📄 modules.js</xhtml:div>
+            <xhtml:div>📄 plugin.js</xhtml:div>
+            <xhtml:div>📄 plugins.js</xhtml:div>
+            <xhtml:div>📄 theme.js</xhtml:div>
+            <xhtml:div>📄 language.js</xhtml:div>
+            <xhtml:div>📄 translate2.js</xhtml:div>
+            <xhtml:div>📄 help2.js</xhtml:div>
+            <xhtml:div>📄 menu2.js</xhtml:div>
+            <xhtml:div>📄 command2.js</xhtml:div>
+            <xhtml:div>📄 commands2.js</xhtml:div>
+            <xhtml:div>📄 file2.js</xhtml:div>
+            <xhtml:div>📄 files2.js</xhtml:div>
+            <xhtml:div>📄 folder.js</xhtml:div>
+            <xhtml:div>📄 folders.js</xhtml:div>
+            <xhtml:div>📄 script.js</xhtml:div>
+            <xhtml:div>📄 scripts.js</xhtml:div>
+            <xhtml:div>📄 eventHandler.js</xhtml:div>
+            <xhtml:div>📄 messageHandler.js</xhtml:div>
+            <xhtml:div>📄 reactionHandler.js</xhtml:div>
+            <xhtml:div>📄 commandHandler2.js</xhtml:div>
+            <xhtml:div>📄 onStart.js</xhtml:div>
+            <xhtml:div>📄 onMessage.js</xhtml:div>
+            <xhtml:div>📄 onEvent.js</xhtml:div>
+            <xhtml:div>📄 onReply.js</xhtml:div>
+            <xhtml:div>📄 onReaction.js</xhtml:div>
+            <xhtml:div>📄 onChat.js</xhtml:div>
+            <xhtml:div>📄 onLoad.js</xhtml:div>
+            <xhtml:div>📄 onUnload.js</xhtml:div>
+            <xhtml:div>📄 eventStart.js</xhtml:div>
+            <xhtml:div>📄 eventMessage.js</xhtml:div>
+            <xhtml:div>📄 eventReaction.js</xhtml:div>
+            <xhtml:div>📄 eventReply.js</xhtml:div>
+            <xhtml:div>📄 eventJoin.js</xhtml:div>
+            <xhtml:div>📄 eventLeave.js</xhtml:div>
+            <xhtml:div>📄 eventWelcome.js</xhtml:div>
+            <xhtml:div>📄 eventGoodbye.js</xhtml:div>
+          </xhtml:div>
+        </xhtml:div>
 
-  <circle cx="256" cy="325" r="3">
-    <animate attributeName="opacity"
-             values=".1;1;.1" dur="1.5s"
-             repeatCount="indefinite"/>
-  </circle>
-</g>
+        <xhtml:style>
+          @keyframes fileScroll {
+            from { transform:translateY(0); }
+            to { transform:translateY(-100%); }
+          }
+        </xhtml:style>
+      </xhtml:div>
+    </foreignObject>
+  </g>
 
-<!-- BRAND -->
-<text x="256" y="455" text-anchor="middle"
-      font-family="Arial" font-size="19"
-      font-weight="bold" letter-spacing="3"
-      fill="#e7faff" filter="url(#glow)">
-  SIYAM HASAN
-</text>
+  <!-- MONITOR LOGO -->
+  <circle cx="550" cy="530" r="3" fill="#00eaff" filter="url(#glow)"/>
 
-<text x="256" y="475" text-anchor="middle"
-      font-family="Arial" font-size="8"
-      letter-spacing="3" fill="#55cfff">
-  SUPERCOMPUTER LABORATORY
-</text>
-
-<text x="256" y="491" text-anchor="middle"
-      font-family="monospace" font-size="6"
-      letter-spacing="2" fill="#987aff">
-  SYSTEM STATUS : ONLINE
-</text>
-
-</svg>
+  <!-- MONITOR STAND -->
+  <path d="M475 543 L625 543 L646 620 L454 620Z"
+        fill="url(#metal)" stroke="#00b9d9" stroke-width="2"/>
+  <rect x="400" 
