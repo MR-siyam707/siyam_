@@ -434,4 +434,97 @@
   <!-- MONITOR STAND -->
   <path d="M475 543 L625 543 L646 620 L454 620Z"
         fill="url(#metal)" stroke="#00b9d9" stroke-width="2"/>
-  <rect x="400" 
+  <rect x="400" y="615" width="300" height="18" rx="8"
+        fill="#182a3c" stroke="#00b9d9" stroke-width="2"/>
+
+  <!-- KEYBOARD -->
+  <rect x="320" y="645" width="460" height="88" rx="10"
+        fill="#101d2e" stroke="#00c9ed" stroke-width="2"/>
+
+  <g>
+    <!-- Row 1 -->
+    <g class="key">
+      <rect x="335" y="655" width="27" height="19" rx="3"/>
+      <rect x="367" y="655" width="27" height="19" rx="3"/>
+      <rect x="399" y="655" width="27" height="19" rx="3"/>
+      <rect x="431" y="655" width="27" height="19" rx="3"/>
+      <rect x="463" y="655" width="27" height="19" rx="3"/>
+      <rect x="495" y="655" width="27" height="19" rx="3"/>
+      <rect x="527" y="655" width="27" height="19" rx="3"/>
+      <rect x="559" y="655" width="27" height="19" rx="3"/>
+      <rect x="591" y="655" width="27" height="19" rx="3"/>
+      <rect x="623" y="655" width="27" height="19" rx="3"/>
+      <rect x="655" y="655" width="27" height="19" rx="3"/>
+      <rect x="687" y="655" width="27" height="19" rx="3"/>
+      <rect x="719" y="655" width="45" height="19" rx="3"/>
+    </g>
+    <g class="keytext">
+      <text x="348" y="669">1</text><text x="380" y="669">2</text>
+      <text x="412" y="669">3</text><text x="444" y="669">4</text>
+      <text x="476" y="669">5</text><text x="508" y="669">6</text>
+      <text x="540" y="669">7</text><text x="572" y="669">8</text>
+      <text x="604" y="669">9</text><text x="636" y="669">0</text>
+      <text x="668" y="669">-</text><text x="700" y="669">=</text>
+      <text x="741" y="669">⌫</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g class="key">
+      <rect x="342" y="680" width="30" height="19" rx="3"/>
+      <rect x="377" y="680" width="30" height="19" rx="3"/>
+      <rect x="412" y="680" width="30" height="19" rx="3"/>
+      <rect x="447" y="680" width="30" height="19" rx="3"/>
+      <rect x="482" y="680" width="30" height="19" rx="3"/>
+      <rect x="517" y="680" width="30" height="19" rx="3"/>
+      <rect x="552" y="680" width="30" height="19" rx="3"/>
+      <rect x="587" y="680" width="30" height="19" rx="3"/>
+      <rect x="622" y="680" width="30" height="19" rx="3"/>
+      <rect x="657" y="680" width="30" height="19" rx="3"/>
+      <rect x="692" y="680" width="58" height="19" rx="3"/>
+    </g>
+    <g class="keytext">
+      <text x="357" y="694">Q</text><text x="392" y="694">W</text>
+      <text x="427" y="694">E</text><text x="462" y="694">R</text>
+      <text x="497" y="694">T</text><text x="532" y="694">Y</text>
+      <text x="567" y="694">U</text><text x="602" y="694">I</text>
+      <text x="637" y="694">O</text><text x="672" y="694">P</text>
+      <text x="721" y="694">ENTER</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g class="key">
+      <rect x="355" y="705" width="30" height="19" rx="3"/>
+      <rect x="390" y="705" width="30" height="19" rx="3"/>
+      <rect x="425" y="705" width="30" height="19" rx="3"/>
+      <rect x="460" y="705" width="30" height="19" rx="3"/>
+      <rect x="495" y="705" width="30" height="19" rx="3"/>
+      <rect x="530" y="705" width="30" height="19" rx="3"/>
+      <rect x="565" y="705" width="30" height="19" rx="3"/>
+      <rect x="600" y="705" width="30" height="19" rx="3"/>
+      <rect x="635" y="705" width="30" height="19" rx="3"/>
+      <rect x="670" y="705" width="30" height="19" rx="3"/>
+    </g>
+    <g class="keytext">
+      <text x="370" y="719">A</text><text x="405" y="719">S</text>
+      <text x="440" y="719">D</text><text x="475" y="719">F</text>
+      <text x="510" y="719">G</text><text x="545" y="719">H</text>
+      <text x="580" y="719">J</text><text x="615" y="719">K</text>
+      <text x="650" y="719">L</text><text x="685" y="719">;</text>
+    </g>
+  </g>
+
+  <!-- MOUSE -->
+  <path d="M815 654 C815 640 850 640 850 654 L850 710
+           C850 730 815 730 815 710Z"
+        fill="#15283a" stroke="#00c9ed" stroke-width="2"/>
+  <path d="M832 646 V668" stroke="#00eaff" stroke-width="2"/>
+  <circle cx="832" cy="660" r="3" fill="#00eaff"/>
+
+  <!-- FLOOR LIGHT -->
+  <path d="M250 745 H850" stroke="#00c9ed" opacity=".4" filter="url(#glow)"/>
+
+  <text x="550" y="752" text-anchor="middle"
+        font-family="Arial" font-size="10" fill="#4a9db5">
+    SIYAM HASAN • FUTURE COMPUTER SYSTEM
+  </text>
+</svg>
