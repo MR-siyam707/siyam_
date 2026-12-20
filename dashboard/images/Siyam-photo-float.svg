@@ -1,437 +1,407 @@
+
 <svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xhtml="http://www.w3.org/1999/xhtml"
-     width="1100" height="760" viewBox="0 0 1100 760">
+xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:html="http://www.w3.org/1999/xhtml"
+viewBox="0 0 960 1400" width="960" height="1400">
 
-  <defs>
-    <linearGradient id="bg" x2="0" y2="1">
-      <stop offset="0" stop-color="#071426"/>
-      <stop offset="1" stop-color="#020711"/>
-    </linearGradient>
+<title>SIYAM HASAN — WELCOME TO REALITY</title>
 
-    <linearGradient id="screen" x2="0" y2="1">
-      <stop stop-color="#071b2c"/>
-      <stop offset="1" stop-color="#020811"/>
-    </linearGradient>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1">
+    <stop stop-color="#08051c"/>
+    <stop offset=".48" stop-color="#10112d"/>
+    <stop offset="1" stop-color="#02040d"/>
+  </linearGradient>
 
-    <linearGradient id="metal" x2="0" y2="1">
-      <stop stop-color="#53677d"/>
-      <stop offset="1" stop-color="#101b2a"/>
-    </linearGradient>
+  <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#00f5ff"/>
+    <stop offset=".32" stop-color="#8c52ff"/>
+    <stop offset=".65" stop-color="#ff38b8"/>
+    <stop offset="1" stop-color="#ffe66d"/>
+    <animate attributeName="x1" values="0;1;0" dur="6s" repeatCount="indefinite"/>
+  </linearGradient>
 
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+  <linearGradient id="silver" x2="0" y2="1">
+    <stop stop-color="#ffffff"/>
+    <stop offset=".5" stop-color="#8cf9ff"/>
+    <stop offset="1" stop-color="#4c91d9"/>
+  </linearGradient>
 
-    <clipPath id="screenClip">
-      <rect x="225" y="95" width="650" height="425" rx="9"/>
-    </clipPath>
+  <radialGradient id="glow">
+    <stop stop-color="#00eaff" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#00eaff" stop-opacity="0"/>
+  </radialGradient>
 
-    <style>
-      .neon { fill:#00eaff; filter:url(#glow); }
-      .small { font-family:Arial,sans-serif; fill:#9cecff; }
-      .rack { fill:#101d2e; stroke:#00b9d9; stroke-width:2; }
-      .server { fill:#172b40; stroke:#087e9b; stroke-width:1.5; }
-      .light { fill:#00f0ff; filter:url(#glow); }
-      .key { fill:#172638; stroke:#456078; stroke-width:1; }
-      .keytext { fill:#d7f6ff; font-family:Arial,sans-serif; font-size:10px; text-anchor:middle; }
-    </style>
-  </defs>
+  <filter id="shine" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="8" result="b"/>
+    <feMerge>
+      <feMergeNode in="b"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
 
-  <!-- ROOM -->
-  <rect width="1100" height="760" fill="url(#bg)"/>
-  <path d="M0 570 L1100 570 L1100 760 L0 760Z" fill="#07111e"/>
-  <path d="M0 570 L550 490 L1100 570" fill="none" stroke="#087e9b" opacity=".35"/>
+  <filter id="shadow">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
 
-  <!-- BACKGROUND LIGHTS -->
-  <path d="M0 100 H1100 M0 150 H1100" stroke="#12314b" opacity=".35"/>
-  <path d="M70 0 V570 M1030 0 V570" stroke="#0b5068" opacity=".3"/>
+  <clipPath id="listClip">
+    <rect x="105" y="525" width="750" height="690" rx="28"/>
+  </clipPath>
 
-  <!-- LEFT SERVER RACK -->
-  <rect class="rack" x="28" y="105" width="155" height="440" rx="8"/>
-  <text x="105" y="90" text-anchor="middle" class="small" font-size="13">SERVER NODE 01</text>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+    <path d="M42 0H0V42" fill="none" stroke="#8bfaff" stroke-opacity=".07"/>
+    <circle cx="1" cy="1" r="1.5" fill="#8bfaff" opacity=".2"/>
+  </pattern>
+</defs>
 
-  <g>
-    <rect class="server" x="42" y="125" width="127" height="48" rx="4"/>
-    <rect class="server" x="42" y="184" width="127" height="48" rx="4"/>
-    <rect class="server" x="42" y="243" width="127" height="48" rx="4"/>
-    <rect class="server" x="42" y="302" width="127" height="48" rx="4"/>
-    <rect class="server" x="42" y="361" width="127" height="48" rx="4"/>
-    <rect class="server" x="42" y="420" width="127" height="48" rx="4"/>
-    <rect class="server" x="42" y="479" width="127" height="48" rx="4"/>
-    <g class="light">
-      <circle cx="55" cy="149" r="3"/><circle cx="55" cy="208" r="3"/>
-      <circle cx="55" cy="267" r="3"/><circle cx="55" cy="326" r="3"/>
-      <circle cx="55" cy="385" r="3"/><circle cx="55" cy="444" r="3"/>
-      <circle cx="55" cy="503" r="3"/>
-    </g>
-    <g fill="#647c91">
-      <rect x="70" y="143" width="75" height="3" rx="1"/>
-      <rect x="70" y="202" width="75" height="3" rx="1"/>
-      <rect x="70" y="261" width="75" height="3" rx="1"/>
-      <rect x="70" y="320" width="75" height="3" rx="1"/>
-      <rect x="70" y="379" width="75" height="3" rx="1"/>
-      <rect x="70" y="438" width="75" height="3" rx="1"/>
-      <rect x="70" y="497" width="75" height="3" rx="1"/>
-    </g>
-  </g>
+<!-- BACKGROUND -->
+<rect width="960" height="1400" rx="40" fill="url(#bg)"/>
+<rect width="960" height="1400" rx="40" fill="url(#grid)"/>
 
-  <!-- RIGHT SERVER RACK -->
-  <rect class="rack" x="917" y="105" width="155" height="440" rx="8"/>
-  <text x="994" y="90" text-anchor="middle" class="small" font-size="13">SERVER NODE 02</text>
+<circle cx="120" cy="250" r="300" fill="url(#glow)">
+  <animate attributeName="r" values="240;340;240" dur="7s" repeatCount="indefinite"/>
+</circle>
 
-  <g>
-    <rect class="server" x="931" y="125" width="127" height="48" rx="4"/>
-    <rect class="server" x="931" y="184" width="127" height="48" rx="4"/>
-    <rect class="server" x="931" y="243" width="127" height="48" rx="4"/>
-    <rect class="server" x="931" y="302" width="127" height="48" rx="4"/>
-    <rect class="server" x="931" y="361" width="127" height="48" rx="4"/>
-    <rect class="server" x="931" y="420" width="127" height="48" rx="4"/>
-    <rect class="server" x="931" y="479" width="127" height="48" rx="4"/>
-    <g class="light">
-      <circle cx="944" cy="149" r="3"/><circle cx="944" cy="208" r="3"/>
-      <circle cx="944" cy="267" r="3"/><circle cx="944" cy="326" r="3"/>
-      <circle cx="944" cy="385" r="3"/><circle cx="944" cy="444" r="3"/>
-      <circle cx="944" cy="503" r="3"/>
-    </g>
-    <g fill="#647c91">
-      <rect x="959" y="143" width="75" height="3" rx="1"/>
-      <rect x="959" y="202" width="75" height="3" rx="1"/>
-      <rect x="959" y="261" width="75" height="3" rx="1"/>
-      <rect x="959" y="320" width="75" height="3" rx="1"/>
-      <rect x="959" y="379" width="75" height="3" rx="1"/>
-      <rect x="959" y="438" width="75" height="3" rx="1"/>
-      <rect x="959" y="497" width="75" height="3" rx="1"/>
-    </g>
-  </g>
+<circle cx="850" cy="1000" r="360" fill="url(#glow)">
+  <animate attributeName="r" values="300;400;300" dur="8s" repeatCount="indefinite"/>
+</circle>
 
-  <!-- MONITOR FRAME -->
-  <rect x="200" y="68" width="700" height="475" rx="19"
-        fill="#17283b" stroke="#00c9ed" stroke-width="4"/>
-  <rect x="214" y="82" width="672" height="451" rx="12"
-        fill="#020b14" stroke="#34536a" stroke-width="2"/>
-  <rect x="225" y="95" width="650" height="425" rx="9" fill="url(#screen)"/>
+<!-- FRAME -->
+<rect x="20" y="20" width="920" height="1360" rx="38"
+fill="none" stroke="url(#neon)" stroke-width="3" filter="url(#shine)"/>
+<rect x="34" y="34" width="892" height="1332" rx="30"
+fill="none" stroke="#ffffff" stroke-opacity=".16"/>
 
-  <!-- SCREEN CONTENT -->
-  <g clip-path="url(#screenClip)">
-    <rect x="225" y="95" width="650" height="425" fill="url(#screen)"/>
+<!-- CORNER LIGHTS -->
+<g fill="#ffffff" filter="url(#shine)">
+  <circle cx="48" cy="48" r="5">
+    <animate attributeName="opacity" values=".1;1;.1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="912" cy="48" r="5">
+    <animate attributeName="opacity" values="1;.1;1" dur="1.7s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="48" cy="1352" r="5">
+    <animate attributeName="opacity" values=".1;1;.1" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="912" cy="1352" r="5">
+    <animate attributeName="opacity" values="1;.1;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+</g>
 
-    <text x="250" y="125" fill="#00eaff" font-family="Arial"
-          font-size="17" font-weight="bold">SIYAM HASAN</text>
-    <text x="250" y="146" fill="#6eafc7" font-family="Arial"
-          font-size="10">GITHUB REPOSITORY / COMMAND FILES</text>
+<!-- HEADER -->
+<g text-anchor="middle">
+  <text x="480" y="105" font-family="Arial" font-size="20"
+        letter-spacing="9" fill="#8cfaff">THE DIGITAL UNIVERSE</text>
 
-    <path d="M245 158 H855" stroke="#087e9b" opacity=".7"/>
-    <text x="250" y="179" fill="#8cecff" font-family="Arial"
-          font-size="12">REPOSITORY EXPLORER</text>
-    <text x="835" y="179" text-anchor="end" fill="#00eaff"
-          font-family="Arial" font-size="10">LIVE VIEW</text>
+  <text x="480" y="205" font-family="Arial" font-size="66"
+        font-weight="900" letter-spacing="3"
+        fill="url(#silver)" filter="url(#shine)">WELCOME TO</text>
 
-    <foreignObject x="245" y="190" width="610" height="315">
-      <xhtml:div xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        style="width:610px;height:315px;overflow:hidden;
-        background:#03101b;color:#b9f5ff;
-        font-family:Arial,sans-serif;position:relative;
-        border:1px solid #14516a;box-sizing:border-box;">
+  <text x="480" y="292" font-family="Arial" font-size="82"
+        font-weight="900" letter-spacing="3"
+        fill="url(#neon)" filter="url(#shine)">REALITY</text>
 
-        <xhtml:div style="position:absolute;left:0;right:0;top:0;
-          padding:8px 13px;background:#092238;color:#00eaff;
-          font-size:13px;border-bottom:1px solid #17627a;">
-          📁 scripts / commands
-        </xhtml:div>
+  <path d="M170 330H790" stroke="url(#neon)" stroke-width="3" opacity=".8"/>
+  <path d="M350 330H610" stroke="#ffffff" stroke-width="5" filter="url(#shine)">
+    <animate attributeName="opacity" values=".1;1;.1" dur="2s" repeatCount="indefinite"/>
+  </path>
 
-        <xhtml:div style="position:absolute;top:38px;left:0;right:0;
-          height:277px;overflow:hidden;">
-          <xhtml:div style="animation:fileScroll 150s linear infinite;
-            font-size:15px;line-height:27px;padding:5px 15px;
-            white-space:nowrap;">
-            <xhtml:div>📄 command.js</xhtml:div>
-            <xhtml:div>📄 commands.js</xhtml:div>
-            <xhtml:div>📄 help.js</xhtml:div>
-            <xhtml:div>📄 ping.js</xhtml:div>
-            <xhtml:div>📄 alive.js</xhtml:div>
-            <xhtml:div>📄 about.js</xhtml:div>
-            <xhtml:div>📄 info.js</xhtml:div>
-            <xhtml:div>📄 menu.js</xhtml:div>
-            <xhtml:div>📄 start.js</xhtml:div>
-            <xhtml:div>📄 profile.js</xhtml:div>
-            <xhtml:div>📄 owner.js</xhtml:div>
-            <xhtml:div>📄 admin.js</xhtml:div>
-            <xhtml:div>📄 group.js</xhtml:div>
-            <xhtml:div>📄 bot.js</xhtml:div>
-            <xhtml:div>📄 setting.js</xhtml:div>
-            <xhtml:div>📄 settings.js</xhtml:div>
-            <xhtml:div>📄 prefix.js</xhtml:div>
-            <xhtml:div>📄 runtime.js</xhtml:div>
-            <xhtml:div>📄 uptime.js</xhtml:div>
-            <xhtml:div>📄 stats.js</xhtml:div>
-            <xhtml:div>📄 system.js</xhtml:div>
-            <xhtml:div>📄 server.js</xhtml:div>
-            <xhtml:div>📄 github.js</xhtml:div>
-            <xhtml:div>📄 repo.js</xhtml:div>
-            <xhtml:div>📄 file.js</xhtml:div>
-            <xhtml:div>📄 files.js</xhtml:div>
-            <xhtml:div>📄 download.js</xhtml:div>
-            <xhtml:div>📄 upload.js</xhtml:div>
-            <xhtml:div>📄 image.js</xhtml:div>
-            <xhtml:div>📄 sticker.js</xhtml:div>
-            <xhtml:div>📄 video.js</xhtml:div>
-            <xhtml:div>📄 audio.js</xhtml:div>
-            <xhtml:div>📄 music.js</xhtml:div>
-            <xhtml:div>📄 play.js</xhtml:div>
-            <xhtml:div>📄 search.js</xhtml:div>
-            <xhtml:div>📄 google.js</xhtml:div>
-            <xhtml:div>📄 youtube.js</xhtml:div>
-            <xhtml:div>📄 weather.js</xhtml:div>
-            <xhtml:div>📄 news.js</xhtml:div>
-            <xhtml:div>📄 translate.js</xhtml:div>
-            <xhtml:div>📄 calculator.js</xhtml:div>
-            <xhtml:div>📄 time.js</xhtml:div>
-            <xhtml:div>📄 date.js</xhtml:div>
-            <xhtml:div>📄 sticker2.js</xhtml:div>
-            <xhtml:div>📄 emoji.js</xhtml:div>
-            <xhtml:div>📄 text.js</xhtml:div>
-            <xhtml:div>📄 font.js</xhtml:div>
-            <xhtml:div>📄 ai.js</xhtml:div>
-            <xhtml:div>📄 chatgpt.js</xhtml:div>
-            <xhtml:div>📄 gemini.js</xhtml:div>
-            <xhtml:div>📄 imageai.js</xhtml:div>
-            <xhtml:div>📄 anime.js</xhtml:div>
-            <xhtml:div>📄 wallpaper.js</xhtml:div>
-            <xhtml:div>📄 quote.js</xhtml:div>
-            <xhtml:div>📄 fact.js</xhtml:div>
-            <xhtml:div>📄 joke.js</xhtml:div>
-            <xhtml:div>📄 meme.js</xhtml:div>
-            <xhtml:div>📄 truth.js</xhtml:div>
-            <xhtml:div>📄 dare.js</xhtml:div>
-            <xhtml:div>📄 game.js</xhtml:div>
-            <xhtml:div>📄 quiz.js</xhtml:div>
-            <xhtml:div>📄 riddle.js</xhtml:div>
-            <xhtml:div>📄 math.js</xhtml:div>
-            <xhtml:div>📄 calculator2.js</xhtml:div>
-            <xhtml:div>📄 reminder.js</xhtml:div>
-            <xhtml:div>📄 alarm.js</xhtml:div>
-            <xhtml:div>📄 timer.js</xhtml:div>
-            <xhtml:div>📄 stopwatch.js</xhtml:div>
-            <xhtml:div>📄 note.js</xhtml:div>
-            <xhtml:div>📄 todo.js</xhtml:div>
-            <xhtml:div>📄 list.js</xhtml:div>
-            <xhtml:div>📄 contact.js</xhtml:div>
-            <xhtml:div>📄 number.js</xhtml:div>
-            <xhtml:div>📄 phone.js</xhtml:div>
-            <xhtml:div>📄 email.js</xhtml:div>
-            <xhtml:div>📄 url.js</xhtml:div>
-            <xhtml:div>📄 qr.js</xhtml:div>
-            <xhtml:div>📄 barcode.js</xhtml:div>
-            <xhtml:div>📄 location.js</xhtml:div>
-            <xhtml:div>📄 map.js</xhtml:div>
-            <xhtml:div>📄 weather2.js</xhtml:div>
-            <xhtml:div>📄 currency.js</xhtml:div>
-            <xhtml:div>📄 crypto.js</xhtml:div>
-            <xhtml:div>📄 stock.js</xhtml:div>
-            <xhtml:div>📄 movie.js</xhtml:div>
-            <xhtml:div>📄 song.js</xhtml:div>
-            <xhtml:div>📄 lyrics.js</xhtml:div>
-            <xhtml:div>📄 artist.js</xhtml:div>
-            <xhtml:div>📄 playlist.js</xhtml:div>
-            <xhtml:div>📄 facebook.js</xhtml:div>
-            <xhtml:div>📄 instagram.js</xhtml:div>
-            <xhtml:div>📄 tiktok.js</xhtml:div>
-            <xhtml:div>📄 twitter.js</xhtml:div>
-            <xhtml:div>📄 telegram.js</xhtml:div>
-            <xhtml:div>📄 whatsapp.js</xhtml:div>
-            <xhtml:div>📄 github2.js</xhtml:div>
-            <xhtml:div>📄 reddit.js</xhtml:div>
-            <xhtml:div>📄 pinterest.js</xhtml:div>
-            <xhtml:div>📄 linkedin.js</xhtml:div>
-            <xhtml:div>📄 snapchat.js</xhtml:div>
-            <xhtml:div>📄 spotify.js</xhtml:div>
-            <xhtml:div>📄 netflix.js</xhtml:div>
-            <xhtml:div>📄 amazon.js</xhtml:div>
-            <xhtml:div>📄 shopping.js</xhtml:div>
-            <xhtml:div>📄 product.js</xhtml:div>
-            <xhtml:div>📄 price.js</xhtml:div>
-            <xhtml:div>📄 currency2.js</xhtml:div>
-            <xhtml:div>📄 weather3.js</xhtml:div>
-            <xhtml:div>📄 news2.js</xhtml:div>
-            <xhtml:div>📄 football.js</xhtml:div>
-            <xhtml:div>📄 cricket.js</xhtml:div>
-            <xhtml:div>📄 sports.js</xhtml:div>
-            <xhtml:div>📄 score.js</xhtml:div>
-            <xhtml:div>📄 match.js</xhtml:div>
-            <xhtml:div>📄 team.js</xhtml:div>
-            <xhtml:div>📄 player.js</xhtml:div>
-            <xhtml:div>📄 rank.js</xhtml:div>
-            <xhtml:div>📄 ranklist.js</xhtml:div>
-            <xhtml:div>📄 top.js</xhtml:div>
-            <xhtml:div>📄 user.js</xhtml:div>
-            <xhtml:div>📄 users.js</xhtml:div>
-            <xhtml:div>📄 ban.js</xhtml:div>
-            <xhtml:div>📄 unban.js</xhtml:div>
-            <xhtml:div>📄 kick.js</xhtml:div>
-            <xhtml:div>📄 promote.js</xhtml:div>
-            <xhtml:div>📄 demote.js</xhtml:div>
-            <xhtml:div>📄 warn.js</xhtml:div>
-            <xhtml:div>📄 warnings.js</xhtml:div>
-            <xhtml:div>📄 mute.js</xhtml:div>
-            <xhtml:div>📄 unmute.js</xhtml:div>
-            <xhtml:div>📄 lock.js</xhtml:div>
-            <xhtml:div>📄 unlock.js</xhtml:div>
-            <xhtml:div>📄 open.js</xhtml:div>
-            <xhtml:div>📄 close.js</xhtml:div>
-            <xhtml:div>📄 tagall.js</xhtml:div>
-            <xhtml:div>📄 mention.js</xhtml:div>
-            <xhtml:div>📄 everyone.js</xhtml:div>
-            <xhtml:div>📄 welcome.js</xhtml:div>
-            <xhtml:div>📄 goodbye.js</xhtml:div>
-            <xhtml:div>📄 rules.js</xhtml:div>
-            <xhtml:div>📄 link.js</xhtml:div>
-            <xhtml:div>📄 antilink.js</xhtml:div>
-            <xhtml:div>📄 antispam.js</xhtml:div>
-            <xhtml:div>📄 antibadword.js</xhtml:div>
-            <xhtml:div>📄 filter.js</xhtml:div>
-            <xhtml:div>📄 clear.js</xhtml:div>
-            <xhtml:div>📄 delete.js</xhtml:div>
-            <xhtml:div>📄 report.js</xhtml:div>
-            <xhtml:div>📄 feedback.js</xhtml:div>
-            <xhtml:div>📄 suggest.js</xhtml:div>
-            <xhtml:div>📄 support.js</xhtml:div>
-            <xhtml:div>📄 donate.js</xhtml:div>
-            <xhtml:div>📄 premium.js</xhtml:div>
-            <xhtml:div>📄 buy.js</xhtml:div>
-            <xhtml:div>📄 payment.js</xhtml:div>
-            <xhtml:div>📄 invoice.js</xhtml:div>
-            <xhtml:div>📄 balance.js</xhtml:div>
-            <xhtml:div>📄 wallet.js</xhtml:div>
-            <xhtml:div>📄 bank.js</xhtml:div>
-            <xhtml:div>📄 transfer.js</xhtml:div>
-            <xhtml:div>📄 deposit.js</xhtml:div>
-            <xhtml:div>📄 withdraw.js</xhtml:div>
-            <xhtml:div>📄 daily.js</xhtml:div>
-            <xhtml:div>📄 weekly.js</xhtml:div>
-            <xhtml:div>📄 monthly.js</xhtml:div>
-            <xhtml:div>📄 reward.js</xhtml:div>
-            <xhtml:div>📄 point.js</xhtml:div>
-            <xhtml:div>📄 points.js</xhtml:div>
-            <xhtml:div>📄 rankup.js</xhtml:div>
-            <xhtml:div>📄 level.js</xhtml:div>
-            <xhtml:div>📄 exp.js</xhtml:div>
-            <xhtml:div>📄 leaderboard.js</xhtml:div>
-            <xhtml:div>📄 database.js</xhtml:div>
-            <xhtml:div>📄 backup.js</xhtml:div>
-            <xhtml:div>📄 restore.js</xhtml:div>
-            <xhtml:div>📄 reset.js</xhtml:div>
-            <xhtml:div>📄 restart.js</xhtml:div>
-            <xhtml:div>📄 update.js</xhtml:div>
-            <xhtml:div>📄 version.js</xhtml:div>
-            <xhtml:div>📄 logs.js</xhtml:div>
-            <xhtml:div>📄 debug.js</xhtml:div>
-            <xhtml:div>📄 error.js</xhtml:div>
-            <xhtml:div>📄 test.js</xhtml:div>
-            <xhtml:div>📄 eval.js</xhtml:div>
-            <xhtml:div>📄 shell.js</xhtml:div>
-            <xhtml:div>📄 terminal.js</xhtml:div>
-            <xhtml:div>📄 exec.js</xhtml:div>
-            <xhtml:div>📄 run.js</xhtml:div>
-            <xhtml:div>📄 event.js</xhtml:div>
-            <xhtml:div>📄 events.js</xhtml:div>
-            <xhtml:div>📄 handler.js</xhtml:div>
-            <xhtml:div>📄 listener.js</xhtml:div>
-            <xhtml:div>📄 message.js</xhtml:div>
-            <xhtml:div>📄 reply.js</xhtml:div>
-            <xhtml:div>📄 send.js</xhtml:div>
-            <xhtml:div>📄 react.js</xhtml:div>
-            <xhtml:div>📄 reaction.js</xhtml:div>
-            <xhtml:div>📄 callback.js</xhtml:div>
-            <xhtml:div>📄 button.js</xhtml:div>
-            <xhtml:div>📄 commandHandler.js</xhtml:div>
-            <xhtml:div>📄 index.js</xhtml:div>
-            <xhtml:div>📄 main.js</xhtml:div>
-            <xhtml:div>📄 app.js</xhtml:div>
-            <xhtml:div>📄 config.js</xhtml:div>
-            <xhtml:div>📄 database.js</xhtml:div>
-            <xhtml:div>📄 connect.js</xhtml:div>
-            <xhtml:div>📄 disconnect.js</xhtml:div>
-            <xhtml:div>📄 login.js</xhtml:div>
-            <xhtml:div>📄 logout.js</xhtml:div>
-            <xhtml:div>📄 auth.js</xhtml:div>
-            <xhtml:div>📄 security.js</xhtml:div>
-            <xhtml:div>📄 encrypt.js</xhtml:div>
-            <xhtml:div>📄 decrypt.js</xhtml:div>
-            <xhtml:div>📄 token.js</xhtml:div>
-            <xhtml:div>📄 session.js</xhtml:div>
-            <xhtml:div>📄 cache.js</xhtml:div>
-            <xhtml:div>📄 memory.js</xhtml:div>
-            <xhtml:div>📄 storage.js</xhtml:div>
-            <xhtml:div>📄 database2.js</xhtml:div>
-            <xhtml:div>📄 api.js</xhtml:div>
-            <xhtml:div>📄 fetch.js</xhtml:div>
-            <xhtml:div>📄 request.js</xhtml:div>
-            <xhtml:div>📄 response.js</xhtml:div>
-            <xhtml:div>📄 webhook.js</xhtml:div>
-            <xhtml:div>📄 socket.js</xhtml:div>
-            <xhtml:div>📄 websocket.js</xhtml:div>
-            <xhtml:div>📄 proxy.js</xhtml:div>
-            <xhtml:div>📄 router.js</xhtml:div>
-            <xhtml:div>📄 route.js</xhtml:div>
-            <xhtml:div>📄 middleware.js</xhtml:div>
-            <xhtml:div>📄 module.js</xhtml:div>
-            <xhtml:div>📄 modules.js</xhtml:div>
-            <xhtml:div>📄 plugin.js</xhtml:div>
-            <xhtml:div>📄 plugins.js</xhtml:div>
-            <xhtml:div>📄 theme.js</xhtml:div>
-            <xhtml:div>📄 language.js</xhtml:div>
-            <xhtml:div>📄 translate2.js</xhtml:div>
-            <xhtml:div>📄 help2.js</xhtml:div>
-            <xhtml:div>📄 menu2.js</xhtml:div>
-            <xhtml:div>📄 command2.js</xhtml:div>
-            <xhtml:div>📄 commands2.js</xhtml:div>
-            <xhtml:div>📄 file2.js</xhtml:div>
-            <xhtml:div>📄 files2.js</xhtml:div>
-            <xhtml:div>📄 folder.js</xhtml:div>
-            <xhtml:div>📄 folders.js</xhtml:div>
-            <xhtml:div>📄 script.js</xhtml:div>
-            <xhtml:div>📄 scripts.js</xhtml:div>
-            <xhtml:div>📄 eventHandler.js</xhtml:div>
-            <xhtml:div>📄 messageHandler.js</xhtml:div>
-            <xhtml:div>📄 reactionHandler.js</xhtml:div>
-            <xhtml:div>📄 commandHandler2.js</xhtml:div>
-            <xhtml:div>📄 onStart.js</xhtml:div>
-            <xhtml:div>📄 onMessage.js</xhtml:div>
-            <xhtml:div>📄 onEvent.js</xhtml:div>
-            <xhtml:div>📄 onReply.js</xhtml:div>
-            <xhtml:div>📄 onReaction.js</xhtml:div>
-            <xhtml:div>📄 onChat.js</xhtml:div>
-            <xhtml:div>📄 onLoad.js</xhtml:div>
-            <xhtml:div>📄 onUnload.js</xhtml:div>
-            <xhtml:div>📄 eventStart.js</xhtml:div>
-            <xhtml:div>📄 eventMessage.js</xhtml:div>
-            <xhtml:div>📄 eventReaction.js</xhtml:div>
-            <xhtml:div>📄 eventReply.js</xhtml:div>
-            <xhtml:div>📄 eventJoin.js</xhtml:div>
-            <xhtml:div>📄 eventLeave.js</xhtml:div>
-            <xhtml:div>📄 eventWelcome.js</xhtml:div>
-            <xhtml:div>📄 eventGoodbye.js</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
+  <text x="480" y="395" font-family="Arial" font-size="34"
+        font-weight="900" letter-spacing="5" fill="#ffffff">SIYAM HASAN</text>
 
-        <xhtml:style>
-          @keyframes fileScroll {
-            from { transform:translateY(0); }
-            to { transform:translateY(-100%); }
-          }
-        </xhtml:style>
-      </xhtml:div>
-    </foreignObject>
-  </g>
+  <text x="480" y="433" font-family="Arial" font-size="17"
+        letter-spacing="5" fill="#75eaf5">OWNER • CREATOR • DEVELOPER</text>
+</g>
 
-  <!-- MONITOR LOGO -->
-  <circle cx="550" cy="530" r="3" fill="#00eaff" filter="url(#glow)"/>
+<!-- STATUS PANEL -->
+<rect x="125" y="465" width="710" height="42" rx="21"
+fill="#071d2a" stroke="#38e8ed" stroke-opacity=".6"/>
 
-  <!-- MONITOR STAND -->
-  <path d="M475 543 L625 543 L646 620 L454 620Z"
-        fill="url(#metal)" stroke="#00b9d9" stroke-width="2"/>
-  <rect x="400" 
+<g text-anchor="middle" font-family="Arial">
+  <text x="480" y="492" font-size="17" font-weight="bold"
+        fill="#b9ffff">SIYAMBOT REPOSITORY • LIVE FILE SHOWCASE</text>
+</g>
+
+<!-- FILE SHOWCASE FRAME -->
+<rect x="95" y="515" width="770" height="720" rx="32"
+fill="#030b18" fill-opacity=".96"
+stroke="url(#neon)" stroke-width="2.5"/>
+
+<rect x="107" y="527" width="746" height="696" rx="25"
+fill="none" stroke="#ffffff" stroke-opacity=".13"/>
+
+<!-- LIST HEADER -->
+<g font-family="Arial" text-anchor="middle">
+  <text x="480" y="570" font-size="23" font-weight="bold"
+        fill="#b6ffff" letter-spacing="4">BOT FILE DIRECTORY</text>
+  <text x="480" y="600" font-size="14"
+        fill="#819eae" letter-spacing="3">COMMANDS • EVENTS • CORE FILES</text>
+</g>
+
+<!-- SCROLLING FILE LIST -->
+<g clip-path="url(#listClip)">
+  <foreignObject x="125" y="620" width="710" height="590">
+    <html:div xmlns="http://www.w3.org/1999/xhtml"
+      style="width:710px;height:590px;overflow:hidden;
+             font-family:Arial,sans-serif;text-align:center;">
+
+      <html:style>
+        .roll {
+          animation: fileScroll 150s linear infinite;
+          font-family:Arial,sans-serif;
+          font-size:23px;
+          font-weight:700;
+          line-height:39px;
+          letter-spacing:1px;
+          text-shadow:0 0 9px currentColor;
+        }
+        .roll div:nth-child(4n+1) {color:#51f5ff;}
+        .roll div:nth-child(4n+2) {color:#d18aff;}
+        .roll div:nth-child(4n+3) {color:#ff83d2;}
+        .roll div:nth-child(4n) {color:#ffe58b;}
+        .roll .section {
+          color:#ffffff;
+          font-size:18px;
+          letter-spacing:4px;
+          padding:15px 0;
+          text-shadow:0 0 12px #00eaff;
+        }
+        @keyframes fileScroll {
+          from {transform:translateY(590px);}
+          to {transform:translateY(-100%);}
+        }
+      </html:style>
+
+      <html:div class="roll">
+
+        <html:div class="section">✦ SIYAMBOT COMMAND FILES ✦</html:div>
+        <html:div>🥚.js</html:div>
+        <html:div>4k.js</html:div>
+        <html:div>ad.js</html:div>
+        <html:div>adboxonly.js</html:div>
+        <html:div>addreply.js</html:div>
+        <html:div>adduser.js</html:div>
+        <html:div>adminonly.js</html:div>
+        <html:div>age.js</html:div>
+        <html:div>all.js</html:div>
+        <html:div>allbox.js</html:div>
+        <html:div>allgroup.js</html:div>
+        <html:div>allnick.js</html:div>
+        <html:div>allnoti.js</html:div>
+        <html:div>allout.js</html:div>
+        <html:div>animevideo.js</html:div>
+        <html:div>anti_isis_leave.js</html:div>
+        <html:div>antiout.js</html:div>
+        <html:div>antiunsend.js</html:div>
+        <html:div>Autolink.js</html:div>
+        <html:div>autoreact.js</html:div>
+        <html:div>autosetname.js</html:div>
+        <html:div>baba.js</html:div>
+        <html:div>backupdata.js</html:div>
+        <html:div>balance.js</html:div>
+        <html:div>ban.js</html:div>
+        <html:div>bin.js</html:div>
+        <html:div>block.js</html:div>
+        <html:div>bonk.js</html:div>
+        <html:div>bot.js</html:div>
+        <html:div>botnick.js</html:div>
+        <html:div>boxinfo.js</html:div>
+        <html:div>bridge.js</html:div>
+        <html:div>call.js</html:div>
+        <html:div>captain.js</html:div>
+        <html:div>caption.js</html:div>
+        <html:div>catbox.js</html:div>
+        <html:div>catbox2.js</html:div>
+        <html:div>catbox3.js</html:div>
+        <html:div>Chemical.js</html:div>
+        <html:div>chipay.js</html:div>
+        <html:div>chud.js</html:div>
+        <html:div>chudi.js</html:div>
+        <html:div>ck.js</html:div>
+        <html:div>cl.js</html:div>
+        <html:div>clear.js</html:div>
+        <html:div>cmd.js</html:div>
+        <html:div>cnprefix.js</html:div>
+        <html:div>config.js</html:div>
+        <html:div>count.js</html:div>
+        <html:div>customrankcard.js</html:div>
+        <html:div>cutereply.js</html:div>
+        <html:div>del.js</html:div>
+        <html:div>download.js</html:div>
+        <html:div>emoji_voice.js</html:div>
+        <html:div>event.js</html:div>
+        <html:div>fbcover.js</html:div>
+        <html:div>Fbinfo.js</html:div>
+        <html:div>fbinfo.js</html:div>
+        <html:div>fblinks.js</html:div>
+        <html:div>fchat.js</html:div>
+        <html:div>file.js</html:div>
+        <html:div>filteruser.js</html:div>
+        <html:div>fo.js</html:div>
+        <html:div>fork.js</html:div>
+        <html:div>fuck.js</html:div>
+        <html:div>fuck2.js</html:div>
+        <html:div>fuck3.js</html:div>
+        <html:div>funny.js</html:div>
+        <html:div>gan.js</html:div>
+        <html:div>gay.js</html:div>
+        <html:div>gay2.js</html:div>
+        <html:div>gcimg.js</html:div>
+        <html:div>getfbstate.js</html:div>
+        <html:div>goatstore.js</html:div>
+        <html:div>Goru.js</html:div>
+        <html:div>goru2.js</html:div>
+        <html:div>group_Emoji.js</html:div>
+        <html:div>groupadmin.js</html:div>
+        <html:div>groupimage.js</html:div>
+        <html:div>groupinfo.js</html:div>
+        <html:div>grouplock.js</html:div>
+        <html:div>groupname.js</html:div>
+        <html:div>hack.js</html:div>
+        <html:div>hadis.js</html:div>
+        <html:div>help.js</html:div>
+        <html:div>hijla.js</html:div>
+        <html:div>hot.js</html:div>
+        <html:div>hug.js</html:div>
+        <html:div>ignoreonlyad.js</html:div>
+        <html:div>ignoreonlyadbox.js</html:div>
+        <html:div>imagine.js</html:div>
+        <html:div>imgur.js</html:div>
+        <html:div>inbox.js</html:div>
+        <html:div>info.js</html:div>
+        <html:div>islamic.js</html:div>
+        <html:div>jan.js</html:div>
+        <html:div>join.js</html:div>
+        <html:div>jsontomongodb.js</html:div>
+        <html:div>jsontosqlite.js</html:div>
+        <html:div>kick.js</html:div>
+        <html:div>kickall.js</html:div>
+        <html:div>kola.js</html:div>
+        <html:div>latti.js</html:div>
+        <html:div>liner.js</html:div>
+        <html:div>loadconfig.js</html:div>
+        <html:div>love.js</html:div>
+        <html:div>love2.js</html:div>
+        <html:div>love3.js</html:div>
+        <html:div>mantion2.js</html:div>
+        <html:div>mention.js</html:div>
+        <html:div>mp3.js</html:div>
+        <html:div>murgi.js</html:div>
+        <html:div>murgi2.js</html:div>
+        <html:div>namaj.js</html:div>
+        <html:div>namaz.js</html:div>
+        <html:div>newcommand.eg.js</html:div>
+        <html:div>nick.js</html:div>
+        <html:div>nicknoti.js</html:div>
+        <html:div>nigga.js</html:div>
+        <html:div>nimda.js</html:div>
+        <html:div>nokia.js</html:div>
+        <html:div>notification.js</html:div>
+        <html:div>nude.js</html:div>
+        <html:div>out.js</html:div>
+        <html:div>owner.js</html:div>
+        <html:div>p.js</html:div>
+        <html:div>pair.js</html:div>
+        <html:div>pending.js</html:div>
+        <html:div>pet.js</html:div>
+        <html:div>pfp.js</html:div>
+        <html:div>poster.js</html:div>
+        <html:div>pp.js</html:div>
+        <html:div>prefix.js</html:div>
+        <html:div>propose.js</html:div>
+        <html:div>protect.js</html:div>
+        <html:div>qrgen.js</html:div>
+        <html:div>quran.js</html:div>
+        <html:div>rajakar.js</html:div>
+        <html:div>random.js</html:div>
+        <html:div>rank.js</html:div>
+        <html:div>rankup.js</html:div>
+        <html:div>refresh.js</html:div>
+        <html:div>restart.js</html:div>
+        <html:div>ruls.js</html:div>
+        <html:div>sad.js</html:div>
+        <html:div>say.js</html:div>
+        <html:div>sen.js</html:div>
+        <html:div>sendnoti.js</html:div>
+        <html:div>setalias.js</html:div>
+        <html:div>setavt.js</html:div>
+        <html:div>setlang.js</html:div>
+        <html:div>setleave.js</html:div>
+        <html:div>setname.js</html:div>
+        <html:div>setrankup.js</html:div>
+        <html:div>setrole.js</html:div>
+        <html:div>setwelcome.js</html:div>
+        <html:div>sexvid.js</html:div>
+        <html:div>shortcut.js</html:div>
+        <html:div>sing.js</html:div>
+        <html:div>siyam_siyam5.js</html:div>
+        <html:div>Siyam_voice.js</html:div>
+        <html:div>sk.js</html:div>
+        <html:div>smb.js</html:div>
+        <html:div>sorthelp.js</html:div>
+        <html:div>spamkick.js</html:div>
+        <html:div>ss.js</html:div>
+        <html:div>supportgc.js</html:div>
+        <html:div>tag.js</html:div>
+        <html:div>text_voice.js</html:div>
+        <html:div>thread.js</html:div>
+        <html:div>tid.js</html:div>
+        <html:div>time.js</html:div>
+        <html:div>translate.js</html:div>
+        <html:div>trigger.js</html:div>
+        <html:div>uid.js</html:div>
+        <html:div>unsend.js</html:div>
+        <html:div>up2.js</html:div>
+        <html:div>update.js</html:div>
+        <html:div>upinfo.js</html:div>
+        <html:div>uptime.js</html:div>
+        <html:div>user.js</html:div>
+        <html:div>userinfo.js</html:div>
+        <html:div>v.js</html:div>
+        <html:div>vaggo.js</html:div>
+        <html:div>video.js</html:div>
+        <html:div>videocall.js</html:div>
+        <html:div>vut.js</html:div>
+        <html:div>wish.js</html:div>
+        <html:div>wl.js</html:div>
+        <html:div>xnx.js</html:div>
+        <html:div>xray.js</html:div>
+
+        <html:div class="section">✦ EVENT FILES ✦</html:div>
+        <html:div>autoUpdateInfoThread.js</html:div>
+        <html:div>autoinvite.js</html:div>
+        <html:div>botLogger.js</html:div>
+        <html:div>checkwarn.js</html:div>
+        <html:div>leave.js</html:div>
+        <html:div>newcommandevent.eg.js</html:div>
+        <html:div>onEvent.js</html:div>
+        <html:div>welcome.js</html:div>
+
+        <html:div class="section">✦ SIYAM HASAN ✦</html:div>
+        <html:div>BUILT WITH PASSION</html:div>
+        <html:div>WELCOME TO REALITY</html:div>
+
+      </html:div>
+    </html:div>
+  </foreignObject>
+</g>
+
+<!-- LIST FOOTER -->
+<rect x="125" y="1248" width="710" height="50" rx="25"
+fill="#071c2a" stroke="url(#neon)" stroke-width="1.5"/>
+
+<g text-anchor="middle" font-family="Arial">
+  <text x="480" y="1280" font-size="18"
+        fill="#c8ffff" letter-spacing="3">191 COMMAND FILES • 8 EVENTS</text>
+
+  <text x="480" y="1335" font-size="22"
+        font-weight="bold" letter-spacing="6"
+        fill="url(#neon)" filter="url(#shine)">SIYAM HASAN</text>
+</g>
+
+<!-- FINAL LIGHT -->
+<path d="M160 1360H800" stroke="url(#neon)" stroke-width="2">
+  <animate attributeName="opacity" values=".2;1;.2" dur="2.5s" repeatCount="indefinite"/>
+</path>
+
+</svg>
