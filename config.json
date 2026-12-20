@@ -44,7 +44,7 @@
   },
 
   "whiteListMode": {
-    "enable": true,
+    "enable": false,
     "whiteListIds": [
       "61581122684103",
       "61596102516084",
