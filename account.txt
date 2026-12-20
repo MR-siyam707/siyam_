@@ -1,48 +1,48 @@
 [
     {
         "key": "datr",
-        "value": "LI4ja0ZYIIIpptUSZg-GUAUO",
+        "value": "ewMoa3EqVEAK_wxJOhS8o2On",
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.781Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
+        "creation": "2026-12-20T18:26:12.824Z",
+        "lastAccessed": "2026-12-20T18:26:12.824Z"
     },
     {
         "key": "sb",
-        "value": "LI4ja39aAeQ47ANRWOzhsrub",
+        "value": "ewMoa6ik6CfgkiGeMpnjrVJM",
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
+        "creation": "2026-12-20T18:26:12.825Z",
+        "lastAccessed": "2026-12-20T18:26:12.825Z"
     },
     {
-        "key": "pas",
-        "value": "61597772037223%3AvbbG43D5lb",
+        "key": "dpr",
+        "value": "2",
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
+        "creation": "2026-12-20T18:26:12.825Z",
+        "lastAccessed": "2026-12-20T18:26:12.825Z"
     },
     {
-        "key": "vpd",
-        "value": "v1%3B656x360x2",
+        "key": "c_user",
+        "value": "61597564032897",
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
+        "creation": "2026-12-20T18:26:12.825Z",
+        "lastAccessed": "2026-12-20T18:26:12.825Z"
     },
     {
-        "key": "wl_cbv",
-        "value": "v2%3Bclient_version%3A3400%3Btimestamp%3A1797729249",
+        "key": "xs",
+        "value": "18%3AK6U1iAZvtAfe4g%3A2%3A1797784566%3A-1%3A-1%3A%3AAc2qoGP86vmQmInILRoncaqEQNGRT7enhxRcT7022Q",
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
+        "creation": "2026-12-20T18:26:12.825Z",
+        "lastAccessed": "2026-12-20T18:26:12.825Z"
     },
     {
         "key": "wd",
@@ -50,43 +50,16 @@
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
-    },
-    {
-        "key": "c_user",
-        "value": "61597772037223",
-        "domain": "facebook.com",
-        "path": "/",
-        "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
+        "creation": "2026-12-20T18:26:12.825Z",
+        "lastAccessed": "2026-12-20T18:26:12.825Z"
     },
     {
         "key": "fr",
-        "value": "1hJt8g3pf72ClWdFF.AWdw558DAxWb8pFusGPsnMimYigQlg4s44NOW7HyBH9T1aokAqQ.BrJ1FZ..AAA.0.0.BrJ1FZ.AWeEd6x0geoX8fuBJpMsQepO5qM",
+        "value": "1t8wxb92fbcoe39Hj.AWd1oKMqw9r0rxG_VDMJdXu6T6LoTvh9paBb6hpdasnzpOW5n7c.BrKBm1..AAA.0.0.BrKB2-.AWe16A6qy49AMmh1qRg51E4Te6E",
         "domain": "facebook.com",
         "path": "/",
         "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
-    },
-    {
-        "key": "xs",
-        "value": "45%3AG1r8qj-4JAECLQ%3A2%3A1797738832%3A-1%3A-1%3A%3AAc2CR06YJzWfL6VGwlD67JI__FHf_ss2wj-bKMtEtw",
-        "domain": "facebook.com",
-        "path": "/",
-        "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.783Z"
-    },
-    {
-        "key": "presence",
-        "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1797738895439%2C%22v%22%3A1%7D",
-        "domain": "facebook.com",
-        "path": "/",
-        "hostOnly": false,
-        "creation": "2026-12-20T03:55:19.783Z",
-        "lastAccessed": "2026-12-20T03:55:19.784Z"
+        "creation": "2026-12-20T18:26:12.825Z",
+        "lastAccessed": "2026-12-20T18:26:12.825Z"
     }
 ]
