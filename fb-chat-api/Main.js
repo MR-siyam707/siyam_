@@ -3,7 +3,7 @@
 //-[ Require config and use ]-!/
 
 if (global.Fca.Require.FastConfig.Config != 'default') {
-    //do ssth
+    //𝐑𝐉_𝐒𝐈𝐘𝐀𝐌
 }
 
 const Language = global.Fca.Require.languageFile.find((/** @type {{ Language: string; }} */i) => i.Language == global.Fca.Require.FastConfig.Language).Folder.Index;
