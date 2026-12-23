@@ -267,7 +267,7 @@ function Token(type, content, alias, matchedStr) {
 	 * The alias(es) of the token.
 	 *
 	 * @type {string|string[]}
-	 * @see GrammarToken
+	 * 𝐌𝐑_𝐒𝐈𝐘𝐀𝐌
 	 * @public
 	 */
 	this.alias = alias;
