@@ -1,5 +1,6 @@
 'use strict';
 /* eslint-disable linebreak-style */
+//👑 𝗢𝗪𝗡𝗘𝗥 : 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
 
 const chalk = require('chalk');
 var isHexcolor = require('is-hexcolor');
