@@ -1,6 +1,6 @@
 'use strict';
-/* UPDATE 21/12/25
-         AUTHOR RX ABDULLAH */
+/* UPDATE 23/12/26
+         AUTHOR 𝐑𝐉_𝐒𝐈𝐘𝐀𝐌 */
 const utils = require('./utils');
 global.Fca = new Object({
     isThread: new Array(),
