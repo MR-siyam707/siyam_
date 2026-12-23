@@ -1,3 +1,4 @@
+
 {
   "name": "siyam-chat-bot",
   "version": "1.5.35",
@@ -58,6 +59,14 @@
     "websocket-stream": "^5.5.2",
     "@bruxa/stfca": "1.2.31"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MR-siyam707/siyam_x.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MR-siyam707/siyam_x/issues"
+  },
+  "homepage": "https://github.com/MR-siyam707/siyam_x#readme",
   "author": "SIYAM HASAN",
   "license": "MIT"
 }
