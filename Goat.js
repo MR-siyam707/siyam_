@@ -1,7 +1,7 @@
 
 /**
- * @author NTKhang
- * Official source: https://github.com/ntkhang03/Goat-Bot-V2
+ * @author 𝐑𝐉_𝐒𝐈𝐘𝐀𝐌
+ * Official source: https://github.com/MR-siyam707/siyam_x.git
  */
 
 process.on("unhandledRejection", error => console.error("[UNHANDLED REJECTION]", error));
