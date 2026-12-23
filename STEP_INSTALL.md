@@ -1,69 +1,82 @@
-SIYAM BOT V7 – CUSTOM LICENSE
+SIYAM X
 
-Copyright (c) 2026, SIYAM (siyam-sys)
+PERSONAL OWNERSHIP & CUSTOM LICENSE
 
-Project: SIYAM BOT V7
-Repository: https://github.com/siyam-sys/botV7
-Project Owner: SIYAM
-Original Author: NTKhang (NTKhang03)
-Original Repository: https://github.com/ntkhang03/Goat-Bot-V2
-
-1. Copyright Notice
-
-Copyright (c) 2026, SIYAM (siyam-sys).
-
-All rights reserved for original modifications, custom features, additions, and independently created materials included in SIYAM BOT V7, to the extent permitted by applicable law.
-
-2. Permission
-
-Permission is granted to view and use this project for personal and educational purposes, subject to the conditions of this license and the applicable licenses of third-party components.
-
-3. Restrictions
-
-Without prior written permission from SIYAM, you may not:
-
-- Redistribute modified versions of SIYAM's original contributions.
-- Claim SIYAM's original modifications or additions as your own.
-- Remove or alter SIYAM's copyright notices.
-- Use SIYAM's original branding, identity, or project name to misrepresent the source of your work.
-- Sell or commercially redistribute SIYAM's original contributions without authorization.
-
-4. Original Author Credits
-
-The original source code was created by NTKhang (NTKhang03).
-
-Original Repository:
-https://github.com/ntkhang03/Goat-Bot-V2
-
-All original code remains subject to its original applicable license and copyright terms.
-
-Nothing in this license transfers ownership of NTKhang's original work to SIYAM.
-
-5. Third-Party Components
-
-Third-party libraries, dependencies, APIs, and other components remain subject to their respective licenses and terms.
-
-6. No Warranty
-
-This project is provided "AS IS", without warranty of any kind, express or implied.
-
-The project owner shall not be held liable for any damages, account restrictions, data loss, or other issues arising from the use of this software, to the extent permitted by applicable law.
-
-7. License Changes
-
-SIYAM reserves the right to update the licensing terms for its own original contributions in future releases, subject to applicable law and existing third-party licenses.
-
-8. Contact & Official Repository
-
-GitHub: https://github.com/siyam-sys
-
-Official Project:
-https://github.com/siyam-sys/botV7
+Copyright © 2026 SIYAM HASAN
+All Rights Reserved.
 
 ---
 
-© 2026 SIYAM | SIYAM BOT V7
+01. PERSONAL OWNERSHIP
 
-All rights reserved for original contributions by SIYAM.
+SIYAM X is my personal project, independently maintained and developed under my ownership.
 
-Original source code credit belongs to NTKhang (NTKhang03).
+I, SIYAM HASAN, retain all applicable rights to my original code, custom modifications, features, designs, documentation, branding, and other independently created contributions included in this project.
+
+This project represents my personal work, development, and creative efforts.
+
+02. PERSONAL USE
+
+You are permitted to view and study SIYAM X for personal and educational purposes.
+
+Access to this repository does not automatically grant permission to redistribute, commercially exploit, or claim ownership of my original contributions.
+
+03. PROTECTION OF MY WORK
+
+Without my prior written permission, you may not:
+
+- Copy and redistribute my original contributions.
+- Re-upload my original work under another identity.
+- Claim my custom code or features as your own.
+- Remove or change my copyright notices.
+- Use my project name, identity, or branding to misrepresent ownership.
+- Sell or commercially distribute my original contributions.
+- Publish modified versions containing my restricted original contributions.
+
+04. OWNERSHIP & ATTRIBUTION
+
+All original contributions created by me for SIYAM X remain attributed to SIYAM HASAN.
+
+No person may falsely claim authorship or ownership of my independently created work.
+
+This section does not claim ownership of materials belonging to other copyright holders.
+
+05. THIRD-PARTY RIGHTS
+
+Any external libraries, packages, tools, or components included in SIYAM X remain subject to their respective licenses and copyright terms.
+
+Nothing in this license overrides those existing rights.
+
+06. NO WARRANTY
+
+SIYAM X is provided on an "AS IS" basis, without warranties of any kind, to the extent permitted by applicable law.
+
+I am not responsible for damages, data loss, service interruptions, or other consequences arising from the use or misuse of this project, to the extent permitted by applicable law.
+
+07. PERSONAL LICENSE CONTROL
+
+I reserve the right to update the licensing conditions applicable to my original contributions in future releases.
+
+Any such updates will respect applicable laws and the rights of third-party copyright holders.
+
+08. OFFICIAL IDENTITY
+
+Project: SIYAM X
+Owner: SIYAM HASAN
+GitHub Username: MR-siyam707
+
+Official Repository:
+https://github.com/MR-siyam707/siyam_x
+
+---
+
+FINAL COPYRIGHT DECLARATION
+
+I created and maintain SIYAM X as my personal project.
+
+My original contributions are protected by applicable copyright laws. Permission to access the project does not mean permission to claim, redistribute, or commercially exploit my protected work.
+
+© 2026 SIYAM HASAN
+SIYAM X — MY PROJECT. MY WORK. MY RIGHTS.
+
+ALL RIGHTS RESERVED.
