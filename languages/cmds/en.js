@@ -1,5 +1,5 @@
 module.exports = {
-	// You can customize the language here or directly in the command files
+	// 👑 𝗢𝗪𝗡𝗘𝗥 : 𝐒𝐈𝐘𝐀𝐌-𝐇𝐀𝐒𝐀𝐍
 	onlyadminbox: {
 		description: "turn on/off only admin box can use bot",
 		guide: "   {pn} [on | off]",
