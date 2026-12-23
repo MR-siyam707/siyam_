@@ -2,21 +2,20 @@
 
 Project Owner & Maintainer: SIYAM
 
-GitHub: https://github.com/siyam-sys
+GitHub: https://github.com/MR-siyam707/siyam_x.git
 
-Official Modified Repository: https://github.com/siyam-sys/botV7
+Official Modified Repository: https://github.com/MR-siyam707/siyam_x.git
 
-Original Author: NTKhang
+Original Author: siyam
 
-Original Source: https://github.com/ntkhang03/Goat-Bot-V2
+Original Source: https://github.com/MR-siyam707/siyam_x.git
 
 ---
 
 🇧🇩 বাংলা
 
-এই প্রজেক্টটি SIYAM কর্তৃক কাস্টমাইজ, পরিবর্তন ও রক্ষণাবেক্ষণ করা হয়েছে।
 
-মূল সোর্স কোডের লেখক NTKhang। তাঁর অবদান ও পরিশ্রমের প্রতি আমরা শ্রদ্ধাশীল।
+মূল সোর্স কোডের লেখক siyam। তাঁর অবদান ও পরিশ্রমের প্রতি আমরা শ্রদ্ধাশীল।
 
 অনুগ্রহ করে মূল লেখকের ক্রেডিট মুছে ফেলবেন না বা নিজের নামে দাবি করবেন না।
 
@@ -28,9 +27,8 @@ Original Source: https://github.com/ntkhang03/Goat-Bot-V2
 
 🇬🇧 English
 
-This project is customized, modified, and maintained by SIYAM.
 
-The original source code was written by NTKhang. We sincerely respect the original author's work and contributions.
+The original source code was written by siyam. We sincerely respect the original author's work and contributions.
 
 Please do not remove the original author's credits or claim their work as your own.
 
@@ -42,9 +40,8 @@ Thank you for using this project.
 
 🇻🇳 Vietnamese
 
-Dự án này được tùy chỉnh, chỉnh sửa và bảo trì bởi SIYAM.
 
-Mã nguồn gốc được viết bởi NTKhang. Chúng tôi luôn tôn trọng công sức và những đóng góp của tác giả gốc.
+Mã nguồn gốc được viết bởi siyam. Chúng tôi luôn tôn trọng công sức và những đóng góp của tác giả gốc.
 
 Vui lòng không xóa thông tin ghi công của tác giả gốc hoặc nhận công trình của họ là của riêng mình.
 
