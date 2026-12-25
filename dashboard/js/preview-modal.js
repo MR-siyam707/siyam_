@@ -22,4 +22,4 @@ $(document).on("click", ".preview-modal", function () {
 	$("#preview-with-modal").on("hidden.bs.modal", function (e) {
 		$("#preview-with-modal").remove();
 	});
-});//ggsgf
+});
