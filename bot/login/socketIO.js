@@ -2,7 +2,7 @@
 /**
  * @example for connect to socket.io
  * view file ./connectSocketIO.example.js
- */
+ */ggf
 const { Server } = require("socket.io");
 const { log, getText } = global.utils;
 const { config } = global.GoatBot;
