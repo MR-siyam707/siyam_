@@ -4,7 +4,7 @@ const { log, getText } = global.utils;
 if (global.timeOutUptime != undefined)
 	clearTimeout(global.timeOutUptime);
 if (!config.autoUptime.enable)
-	return;ররয
+	return;
 
 const PORT = config.dashBoard?.port || (!isNaN(config.serverUptime.port) && config.serverUptime.port) || 3001;
 
