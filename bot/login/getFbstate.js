@@ -6,8 +6,8 @@ module.exports = async function (tokenFullPermission) {
 		method: "GET",
 		params: {
 			access_token: tokenFullPermission
-		}
-	});
+		}//
+	//});
 	if (response1.data.error)
 		throw new Error("Token is invalid");
 
