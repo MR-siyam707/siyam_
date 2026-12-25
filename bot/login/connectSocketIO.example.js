@@ -3,7 +3,7 @@ const socket = io('http://localhost:3001' /*your url*/, {
 	query: {
 		verifyToken: "Fn96OxLwWEfENTPYPAiXqwdieaIsn4Y5OH2APP0O"
 	}
-});vbbb
+});
 
 const channel = "uptime";
 socket.on(channel, data => {
