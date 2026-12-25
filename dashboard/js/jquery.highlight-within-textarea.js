@@ -1,7 +1,7 @@
 /*
  * highlight-within-textarea
  *
- * @author  Will Boyd
+ * @author  siyam
  * @github  https://github.com/lonekorean/highlight-within-textarea
  */
 
