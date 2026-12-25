@@ -3,12 +3,12 @@ const path = require('path');
 const { log, createOraDots, getText } = global.utils;
 
 const bigText = `
-░█████╗░██╗░░██╗░█████╗░░██████╗██╗░░██╗
-██╔══██╗██║░░██╔╝██╔══██╗██╔════╝██║░░██║
-███████║█████═╝░███████║╚█████╗░███████║
-██╔══██╗██╔═██╗░╚═══██╗██╔══██╗██╔══██║
-██║░░██║██║░╚██╗██║░░██║██████╔╝██║░░██║
-╚═╝░░╚═╝╚═╝░╚═╝╚═╝░░╚═╝╚═════╝░╚═╝░░╚═╝
+░██████╗██╗██╗░░░██╗░█████╗░███╗░░░███╗
+██╔════╝██║╚██╗░██╔╝██╔══██╗████╗░████║
+╚█████╗░██║░╚████╔╝░███████║██╔████╔██║
+░╚═══██╗██║░░╚██╔╝░░██╔══██║██║╚██╔╝██║
+██████╔╝██║░░░██║░░░██║░░██║██║░╚═╝░██║
+╚═════╝░╚═╝░░░╚═╝░░░╚═╝░░╚═╝╚═╝░░░░░╚═╝
 `;
 
 function header(title) {
@@ -25,16 +25,16 @@ function line(text) {
 module.exports = async function (api, createLine) {
 	console.log(chalk.green(bigText));
 	console.log(header("SIYAM CHAT BOT • DATABASE"));
-	console.log(line("📦 Loading system resources…"));
+	console.log(line("🍎 Loading system resources…"));
 
 	const controller = await require(path.join(__dirname, '..', '..', 'database/controller/index.js'))(api);
 	const { threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, sequelize } = controller;
 
-	log.info('DATABASE', '🧵 Thread data: OK');
-	log.info('DATABASE', '👤 User data: OK');
+	log.info('DATABASE', '🥵 Thread data: OK');
+	log.info('DATABASE', '🤝 User data: OK');
 
 	if (api && global.GoatBot.config.database.autoSyncWhenStart == true) {
-		console.log(header("🔄 AUTO SYNC ENABLED"));
+		console.log(header("🪂 AUTO SYNC ENABLED"));
 		const spin = createOraDots(getText('loadData', 'refreshingThreadData'));
 
 		try {
@@ -79,7 +79,7 @@ module.exports = async function (api, createLine) {
 		}
 	}
 
-	console.log(header("💻 SIYAM SYSTEM READY"));
+	console.log(header("🐲 SIYAM SYSTEM READY"));
 	return {
 		threadModel: threadModel || null,
 		userModel: userModel || null,
