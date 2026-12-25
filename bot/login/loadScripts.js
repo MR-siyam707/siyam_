@@ -4,7 +4,7 @@ const exec = (cmd, options) => new Promise((resolve, reject) => {
 	require("child_process").exec(cmd, options, (err, stdout) => {
 		if (err) return reject(err);
 		resolve(stdout);
-	});
+	});fff
 });
 const { log, loading, getText, colors, removeHomeDir } = global.utils;
 const { GoatBot } = global;
