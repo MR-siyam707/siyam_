@@ -3,7 +3,7 @@
 	global.phoenix = factory(global.bootstrap));
 }
 )(this, (function(bootstrap) {
-	'use strict';
+	'use strict'; //siyam
 
 	const docReady = e=>{
 			"loading" === document.readyState ? document.addEventListener("DOMContentLoaded", e) : setTimeout(e, 1);
