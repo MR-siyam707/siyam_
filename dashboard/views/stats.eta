@@ -1,6 +1,6 @@
 <%~ includeFile("partials/header", {
 	user: user
-}); %>ণণথদদদ 
+}); %>
 <%~ includeFile("partials/message.eta"); %>
 <%~ includeFile("partials/title.eta", {
 	icon: "fas fa-robot",
