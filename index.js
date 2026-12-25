@@ -5,9 +5,6 @@ require("./logger/diagnostics.js")();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const VERIFY_TOKEN = process.env.WEBHOOK_VERIFY_TOKEN || "siyam_webhook_verify_token";
-
-app.use(express.json());
 
 let child = null;
 let restarting = false;
@@ -56,30 +53,6 @@ app.get("/health", (req, res) => {
     uptime: process.uptime(),
     messenger: child ? "running" : "stopped"
   });
-});
-
-app.get("/webhook", (req, res) => {
-  const mode = req.query["hub.mode"];
-  const token = req.query["hub.verify_token"];
-  const challenge = req.query["hub.challenge"];
-
-  if (mode === "subscribe" && token === VERIFY_TOKEN) {
-    log.info("WEBHOOK", "Webhook verified successfully.");
-    return res.status(200).send(challenge);
-  }
-
-  log.warn("WEBHOOK", "Webhook verification failed.");
-  return res.sendStatus(403);
-});
-
-app.post("/webhook", (req, res) => {
-  const body = req.body;
-
-  if (body && body.object === "page") {
-    return res.status(200).send("EVENT_RECEIVED");
-  }
-
-  return res.sendStatus(404);
 });
 
 require("./bot/login/custom_login.js");
