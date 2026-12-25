@@ -70,4 +70,4 @@ $.createToast = function ({
 	`;
 	div.appendChild(styleTag);
 	parentToast.appendChild(div);
-};
+};//7577
