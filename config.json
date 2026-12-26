@@ -24,14 +24,14 @@
   },
 
   "adminBot": [
-    "61581122684103",
+    "61597877499590",
     "61562787838834",
     "61596471506130"
     ],
 
   "security": {
     "enableOwnerLock": true,
-    "ownerUID": "61562787838834",
+    "ownerUID": "61597877499590",
     "ownerIndex": 0,
     "notes": "Do not change adminBot[0], bot will stop if modified"
   },
@@ -46,7 +46,7 @@
   "whiteListMode": {
     "enable": false,
     "whiteListIds": [
-      "61581122684103",
+      "61597877499590",
       "61562787838834",
      "61596471506130"
     ],
